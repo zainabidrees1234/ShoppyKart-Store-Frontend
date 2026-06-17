@@ -1,0 +1,149 @@
+   :root {
+       --sk-red: #e53935;
+       /* button / Oops color */
+       --sk-navy: #222638;
+       /* big heading color */
+       --sk-grey: #7b8490;
+       /* paragraph color */
+   }
+
+   body {
+       font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+   }
+
+   /* Wrapper */
+   .error-hero {
+       min-height: 100vh;
+   }
+
+   /* Big “Oh no” — fluid like the screenshots */
+   .error-title {
+       color: var(--sk-navy);
+       font-weight: 700;
+       line-height: 1.05;
+       letter-spacing: .5px;
+       /* desktop ~200px, tablet ~140px, phone ~70px */
+       font-size: clamp(63px, 9vw, 170px);
+       margin-bottom: .25rem;
+   }
+
+   /* Red “Oops….” — fluid */
+   .error-sub {
+       color: var(--sk-red);
+       font-weight: 700;
+       line-height: 1.15;
+       /* desktop ~56px, phone ~24–28px */
+       font-size: clamp(24px, 3.88vw, 76px);
+       margin-bottom: 1.25rem;
+   }
+
+   /* Grey explanatory copy */
+   .error-copy {
+       color: var(--sk-grey);
+       font-size: clamp(12px, 1.1vw + 8px, 17px);
+       max-width: 760px;
+       margin-inline: auto;
+   }
+
+/* Make the button red and keep it red on hover/focus */
+.btn.error-btn,
+.btn.error-btn:hover,
+.btn.error-btn:focus {
+  background-color: #e53935 !important;
+  border-color: #e53935 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+/* optional: size/shape like your mock */
+.btn.error-btn {
+  font-weight: 600;
+  padding: .60rem 0.8rem;
+  border-radius: .65rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 18px;
+}
+
+
+   /* Extra breathing room on very small phones */
+   @media (max-width: 575.98px) {
+       .error-hero {
+           padding-block: 3rem;
+       }
+   }
+
+
+   /* ===============================
+   Responsive refinements (add at end)
+   =============================== */
+
+/* Phones */
+@media (max-width: 575.98px) {
+  .error-hero { padding-block: 3.25rem; }        /* breathing room */
+  .error-title{                                   /* big like screenshot */
+    font-size: clamp(72px, 20vw, 90px);
+    line-height: 1.08;
+  }
+  .error-sub{ font-size: 20px; margin-bottom: 1rem; }
+  .error-copy{ font-size: 15px; }
+  .btn.error-btn{ padding: .8rem 1.3rem; font-size: 16px; }
+}
+
+/* Small tablets / landscape phones */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .error-title{
+    font-size: clamp(96px, 14vw, 130px);
+    line-height: 1.08;
+  }
+  .error-sub{ font-size: clamp(22px, 3.3vw, 30px); }
+  .error-copy{ font-size: 16px; }
+  .btn.error-btn{ font-size: 17px; }
+}
+
+/* Large desktop polish */
+@media (min-width: 1200px) {
+  .error-hero { padding-block: 10vh; }           /* center vertically like shot */
+  .error-hero .container { max-width: 880px; }   /* similar text measure */
+  .error-title{ font-size: 160px; }
+  .error-sub{ font-size: 40px; }
+}
+
+/* tighter on small phones */
+@media (max-width: 575.98px){
+  .error-sub{ margin-top: 2.75rem; margin-bottom: 2.75rem; }
+}
+
+/* default: everything inline (one line on wide screens) */
+.error-copy .lkfrag,
+.error-copy .lk,
+.error-copy .fr { display: inline; }
+
+/* 13 mini & similar (≤375px): push only "for." to next line */
+@media (max-width: 375.98px){
+  .error-copy .fr { display: block; }          /* breaks after "looking" */
+}
+
+/* very small screens (≤320px, e.g., iPhone 5):
+   move "looking for." together to the next line */
+@media (max-width: 320.98px){
+  .error-copy .lkfrag { display: block; }      /* whole phrase goes to next line */
+  .error-copy .fr     { display: inline; }     /* keep "for." beside "looking" */
+}
+
+
+
+@media (prefers-color-scheme: dark) {
+    body {
+      background-color: #121212 !important;
+      color: #f1f1f1;
+    }
+    .error-title {
+      color: #f1f1f1;
+    }
+  }
+
+
+
+
+

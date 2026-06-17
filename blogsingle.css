@@ -1,0 +1,1677 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html, body {
+  overflow-x: hidden;
+}
+
+
+/* --------------- HEADER --------------- */
+
+.navbar-nav > .nav-item > .nav-link {
+  font-size: 0.7rem;
+}
+
+.navbar-nav,
+.navbar-nav .nav-item {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+/* .responsive-search-icon {
+  margin-left: 45px;
+} */
+
+.navbar .responsive-search-icon svg{
+    stroke: currentColor;
+    stroke-width: 3.2;       /* bold base */
+    fill: none;
+    display: block;
+    width: 22px; height: 22px;
+    transition: transform .2s ease, stroke-width .2s ease, color .2s ease;
+    margin-left: 20px;
+  }
+  /* When your JS adds .active-search on scroll */
+  .navbar .responsive-search-icon.active-search svg{
+    color: #dc3545 !important;  /* red on scroll */
+    stroke-width: 4 !important; /* extra bold */
+    transform: scale(1.08);
+  }
+
+
+.btn.nav-btn {
+  min-width: 110px;
+  justify-content: center;
+  font-size: 0.8rem !important;
+  font-weight: 600;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  color: black;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.navbar-nav > .nav-item > .nav-link:hover,
+.navbar-nav > .nav-item > .nav-link:focus {
+  color: #a00000;
+}
+
+.nav-link.active {
+  color: #a00000 !important;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.navbar-nav > .nav-item > .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2px;
+  width: 0;
+  background-color: #a00000;
+  transition: width 0.25s ease;
+  border-radius: 2px;
+}
+
+.navbar-nav > .nav-item > .nav-link:hover::after,
+.navbar-nav > .nav-item > .nav-link:focus::after,
+.navbar-nav > .nav-item > .nav-link.active::after {
+  width: 75%;
+}
+
+.nav-link:hover::after,
+.nav-link:focus::after {
+  width: 100%;
+}
+
+.nav-link.dropdown-toggle::after {
+  display: none !important;
+}
+
+.nav-link.dropdown-toggle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  height: 2px;
+  width: 0;
+  background-color: #a00000;
+  transition: width 0.25s ease;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.nav-item.dropdown:hover > .nav-link.dropdown-toggle::before,
+.nav-item.dropdown.show > .nav-link.dropdown-toggle::before,
+.nav-item.dropdown > .nav-link.dropdown-toggle.active::before,
+.nav-link.dropdown-toggle:focus::before {
+  width: 100%;
+}
+
+.nav-item.dropdown:hover > .nav-link,
+.nav-item.dropdown.show > .nav-link,
+.nav-item.dropdown > .nav-link.active {
+  color: #a00000;
+}
+
+.dropdown-item {
+  position: relative;
+  color: black;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  display: block;
+  padding-left: 1.25rem;
+}
+
+.dropdown-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background-color: #a00000;
+  transition: width 0.25s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  color: #a00000 !important;
+}
+
+.dropdown-item:hover::after,
+.dropdown-item:focus::after {
+  width: 100%;
+}
+
+.dropdown-item.active {
+  color: black !important;
+}
+
+.dropdown-item.active::after {
+  width: 0 !important;
+}
+
+.dropdown-item.active:hover,
+.dropdown-item.active:focus {
+  color: #a00000 !important;
+}
+
+.dropdown-item.active:hover::after,
+.dropdown-item.active:focus::after {
+  width: 100% !important;
+}
+
+.dropdown-icon {
+  font-size: 0.7rem;
+  margin-left: 5px;
+  transition: transform 0.3s ease;
+}
+
+.nav-item.dropdown.show .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+.nav-btn.active {
+  background-color: #a00000 !important;
+  border-color: #a00000 !important;
+  display: inline-block;
+}
+
+.header-icons {
+  gap: 10px;
+  margin-left: auto;
+  margin-right: 70px; /* reduced on mobile below */
+}
+
+.icon-btn {
+  border: none;
+  background: none;
+  font-size: 1.2rem;
+  color: #000;
+}
+
+.logo-container {
+  padding-left: 60px;
+  margin-right: 50px;
+}
+
+.nav-item.dropdown > .nav-link.dropdown-toggle.active::before {
+  width: 0 !important;
+}
+
+.nav-item.dropdown > .nav-link.dropdown-toggle.active:hover::before {
+  width: 100% !important;
+}
+
+.nav-item.dropdown > .nav-link.dropdown-toggle.active {
+  color: #a00000 !important;
+}
+
+.dropdown-menu .dropdown-item:active,
+.dropdown-menu .dropdown-item.active,
+.dropdown-menu .dropdown-item:focus,
+.dropdown-menu .dropdown-item:visited {
+  background-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ====== FIX 1: keep header items on a single row on small screens ====== */
+.navbar .container {
+  flex-wrap: nowrap; /* prevents wrapping of brand + icons + toggler */
+}
+.header-icons,
+.navbar-toggler {
+  flex-shrink: 0;     /* don't let these shrink into a new line */
+}
+
+/* ==================== MOBILE (≤576px) ==================== */
+@media (max-width: 576px) {
+  .navbar {
+    padding-right: 0; /* no extra right padding */
+  }
+
+  /* FIX 2: brand smaller so everything fits comfortably */
+  .navbar-brand,
+  .navbar .navbar-brand.fs-4 {
+    font-size: 1.05rem !important; /* down from fs-4 on mobile */
+    line-height: 1.1;
+  }
+
+  /* FIX 3: push icons + toggler to the right side */
+  .logo-container {
+    padding-left: 0;
+    margin-right: auto;
+  }
+
+  /* FIX 4: compact buttons (icon-only sizing) */
+  .btn.nav-btn {
+    min-width: 36px;          /* icon-sized */
+    padding: 6px 8px;
+    font-size: 0.85rem !important;
+  }
+  /* remove the icon right-margin used for desktop text labels */
+  .btn.nav-btn .bi,
+  .btn.nav-btn .me-2 {
+    margin-right: 0 !important;
+  }
+
+  /* FIX 5: compact the group spacing */
+  .header-icons {
+    gap: 6px;
+    margin-right: 0;
+  }
+  .header-icons a {           /* override earlier mobile rule that was too big */
+    padding: 6px 8px;         /* was 40px; keep it small */
+  }
+
+  /* FIX 6: tidy up the toggler and keep it on the same line */
+  .navbar-toggler {
+    background-color: #d32f2f !important; /* red button */
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    margin-left: 6px;
+    padding: 6px 10px;        /* smaller */
+  }
+  .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Cpath%20stroke='%23ffffff'%20stroke-width='2'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M4%207h22M4%2015h22M4%2023h22'/%3E%3C/svg%3E") !important;
+  }
+
+  .icon-btn { font-size: 1rem; }
+
+  .responsive-search-icon {
+    margin-left: 0;
+    color: red !important;
+  }
+
+  .nav-link::after { bottom: -12px; }
+}
+
+/* ---- KEEP HEADER EDGE-TO-EDGE, NO LEFT GAP ---- */
+
+/* 1) Stabilize scrollbar without adding a left gutter */
+html {
+  /* was: scrollbar-gutter: stable both-edges;  -> causes left white strip */
+  scrollbar-gutter: stable;
+}
+@supports not (scrollbar-gutter: stable) {
+  html { overflow-y: scroll; }   /* fallback */
+}
+/* === prevent wrapping on all screens === */
+.navbar .container {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+/* === shrink items only on very small screens === */
+@media (max-width: 576px) {
+  .logo-container { flex:1; min-width:0; margin-right:6px; }
+  .navbar-brand   { font-size:0.95rem !important; white-space:nowrap; }
+
+  .header-icons   { gap:6px; margin-right:0; flex-shrink:1; }
+  .btn.nav-btn    { min-width:36px; padding:4px 6px; }   /* icon-only buttons */
+  .btn.nav-btn .me-2 { margin-right:0 !important; }      /* no spacing */
+  
+  .navbar-toggler { padding:5px 8px; margin-left:4px; }
+}
+
+
+
+
+
+
+
+/* /////////////////////login title /////////////////////// */
+/* Image Section */
+.image-section {
+    background: url('https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/banner3.jpg') no-repeat center center/cover;
+    height: 400px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    color: white;
+    object-fit: cover;
+    padding-top: 70px;
+}
+
+/* Dark overlay */
+.image-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.image-section h1 {
+    font-size: 35px;
+}
+
+.image-section h1,
+.breadcrumb {
+    position: relative;
+    z-index: 2;
+}
+
+
+.breadcrumb {
+    font-size: 14px;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+.breadcrumb a {
+    color: white;
+    text-decoration: none;
+    color: #f44336;
+    margin-right: 10px;
+}
+
+.image-section span {
+    margin-left: 15px;
+}
+
+@media (max-width: 576px) {
+  .image-section {
+    flex-direction: column;   
+    align-items: flex-start;  
+    justify-content: center; 
+    text-align: left;        
+    padding: 0 20px;
+    padding-top: 20px;
+  }
+
+  .breadcrumb {
+    margin-top: 10px;  
+  }
+   .image-section {
+    height: 300px;   
+    padding-top: 40px; 
+  }
+
+  .image-section h1 {
+    margin-top: 60px;
+    font-size: 28px; 
+    
+  }
+
+}
+
+
+
+
+
+
+    /* ========= THEME TOKENS ========= */
+    :root{
+      --accent: #e61e3a;     /* red accent like the screenshots */
+      --ink: #0d1b2a;        /* deep heading color */
+      --muted: #6b7280;      /* meta text */
+      --bg-soft: #f8fafc;    /* soft background glow */
+      --radius: 18px;
+      --chip-radius: 999px;
+    }
+
+    /* ========= PAGE BACKGROUND & CONTAINER ========= */
+    body{
+      background: radial-gradient(1300px 300px at 35% 0, #ffffff 25%, var(--bg-soft) 65%, #fff 90%) #fff;
+      color:#0b0f16;
+    }
+    .container-xxl{ max-width: 1280px; }
+
+    /* ========= COMMON HELPERS ========= */
+    .rounded-xl{ border-radius: var(--radius); }
+    .shadow-soft{ box-shadow: 0 14px 40px rgba(2,8,23,.06); }
+    .text-ink{ color: var(--ink); }
+    .text-muted-2{ color: var(--muted); }
+
+    /* ========= ARTICLE CARDS ========= */
+    .post-card{ background:#fff; border:0; }
+    .post-media{ width:100%; aspect-ratio: 16/9; object-fit: cover; display:block; }
+    .badge-soft{
+      background:#ffe3e7; color:var(--accent);
+      border-radius: var(--chip-radius);
+      padding:.35rem .7rem; font-weight:700; font-size:.85rem;
+    }
+    .post-title{ color:var(--ink); font-weight:800; letter-spacing:.2px; }
+    .post-title a{ color:inherit; text-decoration:none; }
+    .post-title a:hover{ color:var(--accent); }
+    .author-chip img{ width:42px; height:42px; border-radius:50%; object-fit:cover; }
+
+    /* ========= SIDEBAR WIDGETS ========= */
+    .widget{ background:#fff; border:0; }
+    .widget-title{ color:var(--ink); font-weight:800; }
+
+    /* categories */
+    .cat-item{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:.65rem .85rem; background:#f8f9fb; border-radius:12px;
+    }
+    .cat-item i{ color:var(--accent); margin-right:.5rem; }
+    .cat-count{
+      background:#eef2f7; border-radius:10px; min-width:24px; text-align:center;
+      padding:.1rem .45rem; font-weight:700; color:#374151; font-size:.85rem;
+    }
+
+    /* recent posts */
+    .recent-item{ display:flex; gap:1rem; }
+    .recent-item img{ width:84px; height:64px; border-radius:12px; object-fit:cover; }
+    .recent-item a{ color:var(--ink); font-weight:800; text-decoration:none; }
+    .recent-item a:hover{ color:var(--accent); }
+
+    /* gallery */
+    .gallery-grid img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:12px; }
+
+    /* tags */
+    .tag-chip{
+      background:#f0efef; border:1px solid #e5e7eb; border-radius: 10%;
+      padding:.48rem .9rem; font-weight:700; color:#0f172a; text-decoration:none;font-size: 16px;
+    }
+    .tag-chip:hover{ color:var(--accent); border-color:var(--accent); }
+
+    /* advertisement */
+    .ad-box img{ width:100%; border-radius:12px; object-fit:cover; }
+
+    /* pagination */
+    .pagination .page-link{
+      border:0; border-radius:12px; background:#fff; color:#7d7e7f; font-weight:600;
+      padding:.7rem 1.05rem; box-shadow:0 10px 22px rgba(2,8,23,.08);
+    }
+    .pagination .page-item.active .page-link{
+      background:var(--accent); color:#fff; box-shadow:none;
+    }
+
+    /* back to top */
+    .back-to-top{
+      position:fixed; right:24px; bottom:24px; width:50px; height:50px;
+      display:flex; align-items:center; justify-content:center;
+      background:var(--accent); color:#fff; border:0; border-radius:16px;
+      box-shadow:0 14px 34px rgba(230,30,58,.35); z-index:1000;
+      opacity:0; visibility:hidden; transition:.2s;
+    }
+    .back-to-top.show{ opacity:1; visibility:visible; }
+
+    /* layout gutters to match screenshots */
+    .row.gx-xl-5{ --bs-gutter-x: 2.2rem; }
+    @media (min-width: 992px){
+      .content-col{ padding-right: 1.8rem; }
+      .sidebar-col{ padding-left: 1rem; }
+    }
+
+
+
+
+/* ========== Sidebar: Categories (compact like screenshot) ========== */
+
+.ad-box img{
+  height: 450px;
+  width: 320px;
+}
+
+.widget-categories .widget-title{
+  font-weight: 800;
+  font-size: 1.35rem;     /* heading size seen in shot */
+  letter-spacing: 0;
+  margin-bottom: .85rem;
+}
+
+.widget-categories .cat-list{ list-style: none; }
+.widget-categories .cat-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .35rem .25rem; /* tighter vertical rhythm */
+  margin: .2rem 0;        /* small gap between rows */
+  background: transparent; 
+  border-radius: 10px;
+}
+
+.widget-categories .cat-label{
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;            /* less space between »» and text */
+  font-weight: 700;
+  color: var(--ink, #0d1b2a);
+  font-size: 1rem;        /* smaller line size like screenshot */
+  letter-spacing: 0;      /* no extra spacing between letters/words */
+  word-spacing: 0;
+}
+
+.widget-categories .cat-label .mark{
+  color: var(--accent, #e61e3a);
+  line-height: 1;
+  font-size: 1rem;        /* same size as text */
+}
+
+/* small gray count badge on the right */
+.widget-categories .cat-count{
+  background: #eef2f7;
+  color: #374151;
+  font-weight: 700;
+  font-size: .85rem;
+  padding: .15rem .55rem;
+  line-height: 1;
+  border-radius: 8px;
+  min-width: 26px;
+  text-align: center;
+}
+
+/* remove the previous pill/background style if still present */
+.widget .cat-item{ background: transparent !important; padding: 0 !important; }
+
+/* single red » bullet, no background */
+.widget-categories .cat-bullet{
+  color: var(--accent, #e61e3a);
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  display: inline-block;
+  line-height: 1;
+  font-size: 1rem;        /* same as label */
+  margin-right: .55rem;   /* space before the text */
+}
+
+/* if you still have the previous .mark rule from my snippet, neutralize it */
+.widget-categories .mark{
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+
+
+
+
+
+
+/* shorter hero images on cards */
+.post-card .post-media{
+  aspect-ratio: 21/9;      /* was 16/9 — shorter height */
+  object-fit: cover;
+}
+
+/* tighter card body padding */
+.post-card .card-body{
+  padding: 1.25rem 1.25rem 1.5rem !important;  /* overrides p-4/p-md-5 */
+}
+
+/* smaller main heading under "News" */
+.post-card .post-title{
+  font-size: 1.65rem !important;   /* ~26–27px on desktop */
+  line-height: 1.25;
+  margin-bottom: .75rem;
+  letter-spacing: .1px;            /* slight compact look */
+}
+
+/* make mobile titles still readable */
+@media (max-width: 576px){
+  .post-card .post-title{ font-size: 1.35rem !important; }
+}
+
+/* compact "News" badge style (light pill, small) */
+.badge-soft{
+  background: #ffeff2;   /* very light pink */
+  color: #e61e3a;        /* your accent */
+  border-radius: 8px;
+  padding: .22rem .55rem;
+  font-weight: 700;
+  font-size: .78rem;
+  line-height: 1;
+}
+
+/* slightly smaller author avatar to match the tighter card */
+.author-chip img{
+  width: 36px;
+  height: 36px;
+}
+
+
+
+
+.badge.badge-news,
+span.badge-news.badge{
+  background-color:#f3f4f6 !important; /* light grey */
+  color:#e61e3a !important;            /* red text */
+  border-radius:10px;
+  padding:.30rem .62rem;
+  font-weight:700;
+  font-size:.82rem;
+  line-height:1;
+}
+
+
+/* Smaller main heading under "News" (wins over h1/h2 classes) */
+.post-card .post-title{
+  font-size: 1.1rem !important;  /* ~21–22px */
+  font-weight: bold;
+  line-height: 1.3;
+  margin-bottom: .7rem;
+}
+
+/* Compact 4-side padding for the text portion only (not the image) */
+.post-card .card-body{
+  /* top | right | bottom | left */
+  padding: 1rem 2.55rem 1.25rem 2.55rem !important;
+}
+
+
+
+
+
+
+
+  :root{
+    --accent:#e61e3a; --ink:#0d1b2a; --muted:#6b7280;
+  }
+  .text-ink{color:var(--ink)}
+  .text-muted-2{color:var(--muted)}
+  .fw-extrabold{font-weight:800}
+  .shadow-xs{box-shadow:0 8px 24px rgba(2,8,23,.06)}
+  .btn-brand{background:var(--accent); color:#fff}
+  .btn-brand:hover{background:#c61731; color:#fff}
+  .btn-brand-subtle{background:#f3f4f6; color:#0f172a; border-radius:10px}
+  .btn-brand-subtle:hover{background:#eceef2}
+  .soft-input{background:#fafafa; border:1px solid #eee}
+  .soft-input:focus{background:#fff; border-color:#e9a5af; box-shadow:none}
+
+  /* LEFT sizing like screenshots */
+  .article-hero{ aspect-ratio: 21/9; object-fit: cover; }
+  .callout-quote{ background:#f6f7f9 }
+  .callout-quote p::before{
+    content:"“"; color:var(--accent); font-weight:900; margin-right:.25rem;
+  }
+  .recent-item{display:flex; gap:1rem}
+  .recent-item img{width:84px;height:64px;object-fit:cover;border-radius:12px}
+  .gimg{width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:12px}
+  .ad-photo{height:320px; object-fit:cover}
+
+  /* Sidebar: categories compact rows */
+  .widget-title{font-weight:800; color:var(--ink)}
+  .cat-row{display:flex; align-items:center; justify-content:space-between; padding:.25rem .25rem}
+  .cat-label{font-weight:700; color:var(--ink); font-size:1rem}
+  .cat-bullet{color:var(--accent); margin-right:.4rem}
+  .cat-count{background:#eef2f7; color:#374151; border-radius:8px; padding:.1rem .55rem; font-weight:700; font-size:.85rem}
+
+  /* Chips */
+  .tag-chip{background:#f0efef; border:1px solid #e5e7eb; border-radius:10px; padding:.48rem .9rem; font-weight:700; color:#0f172a; text-decoration:none}
+  .tag-chip:hover{color:var(--accent); border-color:var(--accent)}
+
+
+
+
+  /* ===== Left column typography ONLY (doesn't touch the sidebar) ===== */
+
+/* Smaller, bold main title */
+.blog-left .article-title{
+  font-weight: 800;             /* bold */
+  font-size: 1.2rem;            /* down from display size */
+  line-height: 1.25;
+  letter-spacing: .1px;
+  margin-bottom: .85rem;
+  color: var(--ink);
+}
+@media (max-width: 992px){
+  .blog-left .article-title{ font-size: 1.7rem; }
+}
+
+/* Make the first 3 paragraphs after the title small + grey */
+.blog-left .article-title + p,
+.blog-left .article-title + p + p,
+.blog-left .article-title + p + p + p{
+  font-size: .98rem !important;    /* small body size */
+  line-height: 1.85;
+  color: var(--muted);              /* grey (you already have --muted) */
+  margin-bottom: 1rem !important;   /* compact spacing like screenshot */
+  font-weight: 400;
+}
+
+/* ——— Left article typography (only the main column) ——— */
+.col-lg-8 .post-subtitle{
+  font-weight: 700;                 /* bold like screenshot */
+  color: var(--ink);                /* same deep heading color */
+  font-size: 1.2rem;                /* ~27–28px on desktop */
+  margin: 2rem 0 1rem;
+}
+
+.col-lg-8 .post-para{
+  font-size: 1.05rem;               /* small body size */              /* airy lines like the shot */
+  color: var(--muted);              /* grey body color */
+  margin-bottom: 1.1rem;
+}
+
+/* make the text beside the image small too */
+.col-lg-8 .row.g-4 .col-md-6:last-child .post-para{
+  font-size: 1.05rem;
+}
+
+/* responsive nudge */
+@media (max-width: 576px){
+  .col-lg-8 .post-subtitle{ font-size: 1.35rem; }
+  .col-lg-8 .post-para{ font-size: 1rem; }
+}
+
+
+
+
+
+
+
+/* ===== Share row ===== */
+.share-row{
+  display:flex; align-items:center; gap:18px;
+}
+.share-label{
+  font-weight:800; color:#0d1b2a; font-size:1.25rem;
+}
+.share-icons{ display:flex; gap:12px; }
+.share-icon{
+  width:44px; height:44px; border-radius:10px;
+  display:inline-flex; align-items:center; justify-content:center;
+  color:#fff; text-decoration:none;
+  box-shadow:0 8px 18px rgba(2,8,23,.12);
+  transition:transform .15s ease, filter .15s ease;
+  font-size:1.05rem;
+}
+.share-icon:hover{ transform:translateY(-1px); filter:brightness(.92); }
+.share-icon.fb{ background:#1877F2; }      /* Facebook */
+.share-icon.tw{ background:#1DA1F2; }      /* Twitter  */
+.share-icon.pin{ background:#E60023; }     /* Pinterest */
+
+/* ===== Prev/Next static slider ===== */
+.post-pager{
+  background:#f5f6f7;  /* light grey box like screenshot */
+  padding:22px; display:grid; grid-template-columns:1fr 1fr; gap:20px;
+  border-radius:16px;
+}
+.post-pager .post-link{
+  display:block; text-decoration:none; background:transparent;
+  padding:18px; border-radius:12px; transition:background .15s ease, transform .15s ease;
+  color:#0f172a;
+}
+.post-pager .post-link:hover{ background:#ffffff; transform:translateY(-1px); }
+
+.post-pager .post-meta{
+  display:flex; align-items:center; gap:6px;
+  font-weight:800; color:#e61e3a;           /* red label */
+  letter-spacing:.1px;
+}
+.post-pager .post-meta .bi{ font-size:1.25rem; line-height:1; }
+
+.post-pager .post-title-mini{
+  margin-top:8px; font-weight:700; color:#0d1b2a; /* black title */
+  font-size:1.05rem;
+}
+
+@media (max-width: 576px){
+  .post-pager{ grid-template-columns:1fr; }
+  .share-label{ font-size:1.1rem; }
+  .share-icon{ width:40px; height:40px; }
+}
+
+/* Hover behavior for the Prev/Next slider */
+.post-pager .post-title-mini{
+  transition: color .15s ease;
+}
+
+.post-pager .post-link:hover{
+  background: transparent !important; /* no white bg */
+  transform: none !important;         /* no lift */
+}
+
+.post-pager .post-link:hover .post-title-mini{
+  color: var(--accent, #e61e3a) !important; /* title turns red */
+}
+/* ===================== COMMENTS (match screenshot) ===================== */
+.comment.card,
+.comment.card.shadow-xs {
+  background: #f3f4f6;             /* light grey card */
+  border: 1px solid #eceff3;        /* subtle border */
+  box-shadow: none !important;      /* remove drop shadow */
+  border-radius: 10px;              /* soft corners like shot */
+}
+
+.comment.card .card-body {
+  padding: 22px 26px;               /* compact, even padding */
+}
+
+/* avatar */
+.comment.card img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* author name */
+.comment.card strong.text-ink {
+  color: #111827;                   /* near-black */
+  font-weight: 700;                 /* bold */
+  font-size: 1rem;
+}
+
+/* date/meta */
+.comment.card .small.text-secondary {
+  color: #8a93a4 !important;        /* grey like screenshot */
+  font-weight: 500;
+}
+
+/* body text */
+.comment.card p {
+  color: #4b5563;                   /* medium grey */
+  font-size: .98rem;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* "Reply" link */
+.comment.card a.text-danger,
+.comment.card .fw-semibold.text-danger {
+  color: #e61e3a !important;        /* red */
+  font-weight: 600;
+}
+.comment.card a.text-danger:hover,
+.comment.card .fw-semibold.text-danger:hover {
+  text-decoration: underline;
+}
+
+/* spacing between comment cards */
+.comment.card + .comment.card {
+  margin-top: 1rem;
+}
+
+/* (optional) nested reply block look, if you add threaded replies later */
+.comment.card .comment-child {
+  margin-left: 72px;
+  padding-left: 16px;
+  border-left: 2px solid #eaeff5;
+}
+/* Date + Reply inline (with a small slash) */
+.comment .meta-line {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+.comment .meta-line .sep { opacity: .5; }
+.comment .reply-link {
+  color: #e61e3a !important;   /* red */
+  font-weight: 600;
+}
+.comment .reply-link:hover { text-decoration: underline; }
+
+/* Nested reply block under a comment */
+.comment .child {
+  margin-left: 72px;           /* indent under parent avatar */
+  padding-left: 16px;
+  border-left: 2px solid #eaeff5;
+}
+
+/* === Leave a reply (left column only) === */
+.col-lg-8 form .soft-input,
+.col-lg-8 form .form-control.soft-input {
+  background: #f5f5f7 !important;   /* light grey boxes */
+  border: 1px solid #eceff3 !important;
+  color: #0f172a;
+}
+
+.col-lg-8 form .soft-input:focus {
+  background: #f5f5f7 !important;   /* keep light grey on focus */
+  border-color: #e3e7ee !important;
+  box-shadow: none !important;
+}
+
+/* Make "Post Comment" button red */
+.col-lg-8 form .btn-brand {
+  background: #e61e3a !important;   /* red */
+  border-color: #e61e3a !important;
+  color: #fff !important;
+}
+.col-lg-8 form .btn-brand:hover {
+  background: #c61731 !important;   /* darker red on hover */
+  border-color: #c61731 !important;
+  color: #fff !important;
+}
+/* Right-align the Post Comment button in the left form */
+.col-lg-8 form .row.g-3 .col-12:last-child{
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* optional: small top gap */
+.col-lg-8 form .row.g-3 .col-12:last-child .btn{
+  margin-top: .25rem;
+}
+/* Make these section headers match the left-side heading style */
+h3.fw-extrabold.text-ink {
+  font-size: 1.2rem;         /* same scale as your subsection headings */
+  line-height: 1.25;
+  font-weight: 700;        /* extra-bold */
+}
+
+/* "Share this post :" label (kept scoped to that specific row) */
+.d-flex.align-items-center.gap-3.border-top.pt-4.mt-4.mb-5 > span.h5 {
+  font-size: 1.2rem;         /* same size as above */
+  line-height: 1.25;
+  font-weight: 700;        /* extra-bold */
+  color: var(--ink);       /* same ink color */
+}
+
+
+
+
+/* =========================
+   MOBILE COMMENTS LAYOUT
+   - avatar above, comment box below
+   - applies to all comment cards (incl. nested reply)
+   - no changes to desktop/tablet
+   ========================= */
+
+@media (max-width: 768px) {
+
+  /* Main comment cards */
+  .comment.card {
+    border: 0;
+    box-shadow: none !important;
+    background: transparent;        /* avatar feels outside the box */
+    margin-bottom: 22px;
+  }
+
+  .comment.card .card-body {
+    padding: 0 !important;          /* we’ll pad the inner box instead */
+  }
+
+  /* Row that currently keeps avatar + content side-by-side */
+  .comment.card .card-body > .d-flex {
+    display: block !important;      /* stack */
+  }
+
+  /* Avatar on its own line */
+  .comment.card img.rounded-circle {
+    width: 64px !important;
+    height: 64px !important;
+    display: block;
+    margin: 0 0 10px 0;             /* top-left corner, space under */
+    object-fit: cover;
+  }
+
+  /* Make the text sit in a light-grey “box” under the avatar */
+  .comment.card .flex-grow-1 {
+    width: 100%;
+    background: #f6f7f9;            /* light grey like your shot */
+    border: 1px solid #eceef2;
+    border-radius: 12px;
+    padding: 16px 16px 18px;
+  }
+
+  /* Top row: Name | (Date / Reply) */
+  .comment.card .flex-grow-1 .d-flex.align-items-center.justify-content-between {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;    /* name first, then date/reply */
+    gap: .5rem 1rem;
+    flex-wrap: wrap;
+    margin-bottom: .35rem !important;
+  }
+
+  .comment.card strong {            /* Name */
+    font-weight: 700;
+    font-size: 1.06rem;
+    color: #0d1b2a;
+  }
+
+  .comment.card .text-secondary.small {   /* Date */
+    font-size: .95rem;
+    color: #6b7280 !important;
+  }
+
+  .comment.card a.small.fw-semibold {     /* Reply */
+    font-size: .95rem;
+    color: #e61e3a !important;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  /* Paragraph spacing */
+  .comment.card p { margin: 8px 0 0; line-height: 1.6; }
+
+  /* ---------- Nested reply (Dennis Jack) ---------- */
+  /* If your nested reply is a separate block, give it .sub-reply or .child-reply in HTML.
+     The rules below style it to match the screenshots. */
+  .sub-reply, .child-reply {
+    margin-top: 14px;
+    display: block !important;
+  }
+
+  .sub-reply .reply-head, .child-reply .reply-head {
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .sub-reply img, .child-reply img {
+    width: 56px; height: 56px; object-fit: cover;
+    display: block; margin: 0 0 10px 0;
+    border-radius: 50%;
+  }
+
+  .sub-reply .reply-box, .child-reply .reply-box {
+    background: #f6f7f9;
+    border: 1px solid #eceef2;
+    border-radius: 12px;
+    padding: 14px 14px 16px;
+  }
+
+  .sub-reply .name, .child-reply .name { font-weight: 700; color: #0d1b2a; }
+  .sub-reply .meta, .child-reply .meta { font-size: .9rem; color: #6b7280; }
+  .sub-reply .reply-link, .child-reply .reply-link { font-size: .9rem; color: #e61e3a; }
+}
+
+/* Extra small fine-tuning */
+@media (max-width: 576px) {
+  .comment.card img.rounded-circle { width: 60px !important; height: 60px !important; }
+  .comment.card .flex-grow-1 { padding: 14px; }
+  .comment.card strong { font-size: 1.02rem; }
+}
+/* ===== Make the nested (baby) reply under the 2nd card look like a card on phones ===== */
+@media (max-width: 768px) {
+
+  /* 1) Generic catch-all for replies nested INSIDE the comment content area.
+     Any .d-flex that lives inside .flex-grow-1 and contains an avatar will stack
+     avatar on top and show the text in a light-grey box, like the main cards. */
+  .comment.card .flex-grow-1 .d-flex {
+    display: block !important;     /* stack avatar + content */
+    margin-top: 14px;
+    padding-left: 0 !important;
+  }
+  .comment.card .flex-grow-1 .d-flex img.rounded-circle {
+    width: 56px !important;
+    height: 56px !important;
+    display: block;
+    margin: 0 0 10px 0;
+    object-fit: cover;
+  }
+  .comment.card .flex-grow-1 .d-flex > div {
+    background: #f6f7f9;           /* same soft box as other comments */
+    border: 1px solid #eceef2;
+    border-radius: 12px;
+    padding: 14px 14px 16px;
+  }
+  .comment.card .flex-grow-1 .d-flex > div .d-flex {
+    /* if your reply has a name/date row */
+    display: flex !important;
+    align-items: baseline;
+    gap: .5rem 1rem;
+    margin-bottom: .35rem !important;
+  }
+  .comment.card .flex-grow-1 .d-flex > div strong {        /* name */
+    font-weight: 700;
+    color: #0d1b2a;
+  }
+  .comment.card .flex-grow-1 .d-flex > div .text-secondary { /* date */
+    color: #6b7280 !important;
+    font-size: .95rem;
+  }
+  .comment.card .flex-grow-1 .d-flex > div a {               /* “Reply” link */
+    color: #e61e3a !important;
+    font-size: .95rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* 2) If you DID add a wrapper (.sub-reply / .child-reply), it’s also styled here */
+  .sub-reply, .child-reply { margin-top: 14px; display: block !important; }
+  .sub-reply img, .child-reply img {
+    width: 56px; height: 56px; display: block; margin: 0 0 10px 0; border-radius: 50%;
+  }
+  .sub-reply .reply-box, .child-reply .reply-box {
+    background: #f6f7f9; border: 1px solid #eceef2; border-radius: 12px; padding: 14px 14px 16px;
+  }
+}
+/* ===== MOBILE: make the nested (baby) reply match the main comment cards ===== */
+@media (max-width: 768px) {
+
+  /* Reset any Bootstrap left offsets that push the reply to the right */
+  .comment.card .card-body .flex-grow-1 > .d-flex[class*="ms-"],
+  .comment.card .card-body .flex-grow-1 > div[class*="ms-"] { margin-left: 0 !important; }
+  .comment.card .card-body .flex-grow-1 > .d-flex[class*="ps-"],
+  .comment.card .card-body .flex-grow-1 > div[class*="ps-"] { padding-left: 0 !important; }
+
+  /* Target the nested reply row (avatar + body) directly inside the comment content */
+  .comment.card .card-body .flex-grow-1 > .d-flex {
+    display: block !important;     /* stack avatar and content like the main cards */
+    width: 100% !important;
+    margin: 14px 0 0 0 !important;
+    padding-left: 0 !important;
+    float: none !important;
+    transform: none !important;
+  }
+
+  /* Avatar: same size/position as other cards on mobile */
+  .comment.card .card-body .flex-grow-1 > .d-flex > img,
+  .comment.card .card-body .flex-grow-1 > .d-flex img.rounded-circle {
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 0 10px 0;
+  }
+
+  /* Reply content box: same soft grey card as main comments */
+  .comment.card .card-body .flex-grow-1 > .d-flex > div {
+    background: #f6f7f9;
+    border: 1px solid #eceef2;
+    border-radius: 12px;
+    box-shadow: none;
+    padding: 14px 14px 16px;
+  }
+
+  /* Name / date / reply row in the baby card (if present) */
+  .comment.card .card-body .flex-grow-1 > .d-flex > div .d-flex {
+    display: flex !important;
+    align-items: baseline;
+    gap: .5rem 1rem;
+    margin-bottom: .25rem;
+  }
+  .comment.card .card-body .flex-grow-1 > .d-flex > div strong { color:#0d1b2a; font-weight:700; }
+  .comment.card .card-body .flex-grow-1 > .d-flex > div .text-secondary { color:#6b7280 !important; }
+  .comment.card .card-body .flex-grow-1 > .d-flex > div a { color:#e61e3a !important; text-decoration:none; }
+}
+
+/* Keep desktop the same (optional) */
+.article-title{
+  line-height: 1.2;
+}
+
+/* Tablets and down (≤ 992px) */
+@media (max-width: 991.98px){
+  .article-title{
+    font-size: 1.75rem !important;   /* ~28px */
+  }
+}
+
+/* Phones (≤ 576px) */
+@media (max-width: 575.98px){
+  .article-title{
+    font-size: 1.35rem !important;   /* ~22px */
+    line-height: 1.2;
+    margin-bottom: .75rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+/* ////////// FOOTER //////////////// */
+
+
+.footer {
+    background-color: #000;
+    color: #fff;
+    padding: 90px 120px 90px;
+}
+
+.footer h5 {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.footer a {
+    color: #777575;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.footer a:hover {
+    color: #fff;
+}
+
+.footer .social-icons a {
+    font-size: 16px;
+    color: #fff;
+    background-color: #e60023;
+    padding: 8px 10px;
+    margin-left: 10px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.start {
+    margin-bottom: 70px;
+}
+
+.address {
+    color: #777575;
+    line-height: 40px;
+}
+
+.last {
+    color: #777575;
+    width: 500px;
+}
+
+.footer .payment-icons img {
+    width: 45px;
+    margin: 5px;
+    background: #fff;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 14px;
+}
+/* ===== Footer responsiveness (mobile-first tweaks only) ===== */
+@media (max-width: 991.98px) {
+  /* Offer heading size & spacing like screenshots */
+  .footer .start { margin-bottom: 40px; }
+  .footer .start h2 { 
+    font-weight: 700;
+    line-height: 1.25;
+    font-size: clamp(1.25rem, 2.8vw + .6rem, 2rem); /* scales nicely */
+    margin: 0;
+  }
+
+  /* Lists: comfortable spacing on phones */
+  .footer h5 { margin-bottom: 14px; }
+  .footer a { margin-bottom: 12px; }
+
+  /* Address block: remove huge line height on mobile */
+  .footer .address { line-height: 1.8; }
+
+  /* Payment icons wrap neatly and don’t oversize */
+  .footer .payment-icons { 
+    gap: 6px;
+    justify-content: flex-start; /* same as screenshots (left aligned) */
+  }
+  .footer .payment-icons img { width: 40px; padding: 4px; }
+
+  /* Footer paddings like screenshots */
+  .footer { padding: 60px 16px 70px; }
+
+  /* Bottom bar: prevent overflow from fixed width .last */
+  .footer .last { width: auto; }
+  .footer-bottom { 
+    gap: 10px;
+    padding-top: 14px;
+  }
+}
+
+/* Ultra-small phones (≤360px): compact icons a touch more */
+@media (max-width: 360px) {
+  .footer .payment-icons img { width: 36px; padding: 4px; }
+  .footer { padding-left: 14px; padding-right: 14px; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ///////////////search overlay////////////////// */
+/* Center overlay content */
+.search-overlay {
+  display: none !important; /* Hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  z-index: 2000;
+
+  /* ✅ Center content in middle of screen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* Only show when JS adds this class */
+#searchOverlay.is-open {
+  display: flex !important;
+}
+
+.search-overlay-content {
+
+  padding: 30px;
+  border-radius: 8px;
+  width: 75%;                 /* ✅ increase width */
+  max-width: 800px;           /* prevent too large on big screens */
+  margin: auto;               /* center horizontally */
+}
+
+/* ✅ Keep heading left-aligned inside the box */
+.search-overlay-content h2 {
+  text-align: left;
+  margin-bottom: 20px;
+    color: white;
+}
+
+/* Search input style */
+.search-overlay-content .form-control {
+  border: none;
+  border-bottom: 2px solid white;
+  border-radius: 0;
+  background: transparent;
+  color: white;
+  font-size: 18px;
+}
+
+/* Focus effect → red underline */
+.search-overlay-content .form-control:focus {
+  border-bottom: 2px solid red;
+  box-shadow: none;
+  background: transparent;
+  color: white;
+}
+.search-overlay-content .form-control::placeholder {
+  color: #ccc;   /* ✅ light grey placeholder */
+  opacity: 1;    /* ensure full visibility */
+}
+
+/* Close button */
+.search-overlay .close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  cursor: pointer;
+  color: white;
+}
+.search-overlay .close-btn:hover {
+  color: red;
+}
+.search-overlay-content .btn {
+  background: transparent;   /* no background change */
+  border: none;
+  color: white;              /* icon color white by default */
+  font-size: 1.2rem;         /* make icon clear */
+  transition: color 0.3s ease;
+}
+
+.search-overlay-content .btn:hover {
+  color: red;                /* ✅ icon turns red on hover */
+}
+/* Back-to-top button */
+.to-top-btn{
+  position:fixed; right:18px; bottom:18px;
+  width:48px; height:48px; display:flex;
+  align-items:center; justify-content:center;
+  z-index:1050; display:none;
+}
+
+/* Spacing on small screens */
+@media (max-width: 575.98px){
+  .faq-hero{ padding-top: 2.25rem; padding-bottom: 3rem; }
+  .sk-btn{ padding: .9rem 1rem; }
+}
+
+
+
+
+
+/* /////////////////////Dark////////// */
+
+body.dark-mode .nav-item.dropdown .dropdown-menu {
+    background-color: #000; /* Black background */
+    color: #fff; /* White text */
+}
+
+body.dark-mode .nav-item.dropdown .dropdown-item {
+    color: #fff; /* White text for each item */
+}
+
+body.dark-mode .nav-item.dropdown .dropdown-item:hover {
+    background-color: transparent; /* Slight hover effect */
+    color: #d32f2f;
+}
+/* Fix active item */
+body.dark-mode .nav-item.dropdown .dropdown-item.active {
+    background-color: #222; /* keep same hover bg */
+    color: red !important;  /* force red text */
+}
+
+body.dark-mode {
+  background-color: #000 !important;
+  color: #f1f1f1 !important;
+}
+body.dark-mode .logo-kart {
+  color: #fff !important;
+}
+body.dark-mode .navbar,
+body.dark-mode .footer,
+body.dark-mode .card {
+  background-color: #000 !important;
+  color: #f1f1f1 !important;
+}
+body.dark-mode section{
+  background-color: #000 !important;
+  color: white !important;
+}
+body.dark-mode #darkToggleBtn i {
+  color: #fff !important;
+
+}
+
+/* Example for navbar */
+body.dark-mode .navbar {
+  background-color: #1e1e1e;
+}
+
+body.dark-mode .navbar .nav-link {
+  color: #ddd;
+}
+
+body.dark-mode .navbar .nav-link:hover {
+  color: #fff;
+}
+
+/* DARK MODE GLOBAL OVERRIDES */
+body.dark-mode {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+/* Make all headings, paragraphs, links, etc. white in dark mode */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6,
+body.dark-mode p,
+body.dark-mode a,
+body.dark-mode span,
+body.dark-mode li {
+  color: #fff !important;
+}
+
+/* Navbar and footer inherit black background in dark mode */
+body.dark-mode .navbar,
+body.dark-mode footer,
+body.dark-mode .shipping {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+/* Card-like containers (Bootstrap cards, your product cards, testimonial cards, etc.) */
+body.dark-mode .card,
+body.dark-mode .product-card,
+body.dark-mode .testimonial-card {
+  background-color: #000 !important;  /* slightly lighter than pure black for contrast */
+  color: #fff !important;
+  border-color: #222 !important;
+}
+
+/* Buttons keep their theme (e.g., danger = red) */
+body.dark-mode .btn {
+  color: #fff;
+}
+/* Dark mode inputs */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #000 !important;
+  color: #fff !important;
+  border: 1px solid #555 !important;
+  outline: none !important; /* remove default blue glow */
+}
+
+/* On click (focus), border turns red */
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus {
+  border-color: red !important;
+  box-shadow: 0 0 5px red; /* optional glowing effect */
+}
+/* Dark Mode Breadcrumb */
+body.dark-mode .breadcrumb a[href="index.html"] {
+    color: red !important; /* Home link red in dark mode */
+}
+
+body.dark-mode .breadcrumb {
+    color: #fff; /* Optional: other breadcrumb text white */
+}
+body.dark-mode .callout-quote {
+    background-color: #000 !important; /* black bg */
+    color: #fff !important;            /* white text */
+    border: none !important;           /* remove any border */
+}
+
+body.dark-mode .callout-quote .text-secondary {
+    color: #ccc !important;            /* lighter text for author */
+}
+
+body.dark-mode .callout-quote span.text-nowrap {
+    color: #fff !important;            /* keep span white too */
+}
+/* Dark mode post pager */
+body.dark-mode .post-pager {
+    background-color: #000 !important; /* black background */
+    border: none !important;
+}
+
+body.dark-mode .post-pager .post-link {
+    color: #fff !important;            /* default text white */
+    background-color: #000 !important; /* keep bg black */
+    border: 1px solid #222;            /* subtle border */
+    transition: all 0.3s ease;
+}
+
+body.dark-mode .post-pager .post-link:hover {
+    border-color: red;                  /* red border on hover */
+    color: red !important;              /* text turns red on hover */
+}
+
+body.dark-mode .post-pager .post-meta i,
+body.dark-mode .post-pager .post-title-mini {
+    color: #fff !important;             /* icons and mini title remain white */
+}
+
+body.dark-mode .post-pager .post-meta span {
+    color: red !important;              /* Prev / Next text red */
+}
+/* Dark mode form */
+body.dark-mode h3.fw-extrabold.text-ink {
+    color: #fff !important; /* heading white */
+}
+
+/* Inputs and textarea */
+body.dark-mode .soft-input,
+body.dark-mode .soft-input.form-control,
+body.dark-mode .soft-input.form-control-lg {
+    background-color: #000 !important; /* black bg */
+    color: #fff !important;            /* text white */
+    border: 1px solid #333 !important; /* subtle border */
+}
+
+/* Placeholder */
+body.dark-mode .soft-input::placeholder,
+body.dark-mode .soft-input.form-control::placeholder,
+body.dark-mode .soft-input.form-control-lg::placeholder {
+    color: #888 !important;            /* placeholder grey */
+    opacity: 1 !important;             /* ensure visible in all browsers */
+}
+
+/* Button */
+body.dark-mode .btn.btn-brand {
+    background-color: #000 !important; /* black bg */
+    color: #fff !important;            /* white text */
+    border: 1px solid #fff !important; /* white border */
+}
+
+body.dark-mode .btn.btn-brand:hover {
+    background-color: red !important;  /* hover bg red */
+    border-color: red !important;      /* hover border red */
+    color: #fff !important;            /* text white */
+}
+/* Inputs and textarea dark mode */
+body.dark-mode .soft-input,
+body.dark-mode .soft-input.form-control,
+body.dark-mode .soft-input.form-control-lg {
+    background-color: #000 !important; /* black background */
+    color: #fff !important;            /* text white */
+    border: 1px solid #333 !important; /* default border */
+}
+
+/* Placeholder color */
+body.dark-mode .soft-input::placeholder,
+body.dark-mode .soft-input.form-control::placeholder,
+body.dark-mode .soft-input.form-control-lg::placeholder {
+    color: #888 !important;            /* placeholder grey */
+    opacity: 1 !important;
+}
+
+/* On focus (click) - red border */
+body.dark-mode .soft-input:focus,
+body.dark-mode .soft-input.form-control:focus,
+body.dark-mode .soft-input.form-control-lg:focus {
+    border-color: red !important;
+    background-color: #000 !important; /* keep bg black on focus */
+    color: #fff !important;
+}

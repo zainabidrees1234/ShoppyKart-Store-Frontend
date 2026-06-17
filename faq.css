@@ -1,0 +1,936 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html, body {
+  overflow-x: hidden;
+}
+
+
+/* --------------- HEADER --------------- */
+
+.navbar-nav > .nav-item > .nav-link {
+  font-size: 0.7rem;
+}
+
+.navbar-nav,
+.navbar-nav .nav-item {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+/* .responsive-search-icon {
+  margin-left: 45px;
+} */
+
+
+.navbar .responsive-search-icon svg{
+    stroke: currentColor;
+    stroke-width: 3.2;       /* bold base */
+    fill: none;
+    display: block;
+    width: 22px; height: 22px;
+    transition: transform .2s ease, stroke-width .2s ease, color .2s ease;
+    margin-left: 20px;
+  }
+  /* When your JS adds .active-search on scroll */
+  .navbar .responsive-search-icon.active-search svg{
+    color: #dc3545 !important;  /* red on scroll */
+    stroke-width: 4 !important; /* extra bold */
+    transform: scale(1.08);
+  }
+
+.btn.nav-btn {
+  min-width: 110px;
+  justify-content: center;
+  font-size: 0.8rem !important;
+  font-weight: 600;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  color: black;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.navbar-nav > .nav-item > .nav-link:hover,
+.navbar-nav > .nav-item > .nav-link:focus {
+  color: #a00000;
+}
+
+.nav-link.active {
+  color: #a00000 !important;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.navbar-nav > .nav-item > .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2px;
+  width: 0;
+  background-color: #a00000;
+  transition: width 0.25s ease;
+  border-radius: 2px;
+}
+
+.navbar-nav > .nav-item > .nav-link:hover::after,
+.navbar-nav > .nav-item > .nav-link:focus::after,
+.navbar-nav > .nav-item > .nav-link.active::after {
+  width: 75%;
+}
+
+.nav-link:hover::after,
+.nav-link:focus::after {
+  width: 100%;
+}
+
+.nav-link.dropdown-toggle::after {
+  display: none !important;
+}
+
+.nav-link.dropdown-toggle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  height: 2px;
+  width: 0;
+  background-color: #a00000;
+  transition: width 0.25s ease;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.nav-item.dropdown:hover > .nav-link.dropdown-toggle::before,
+.nav-item.dropdown.show > .nav-link.dropdown-toggle::before,
+.nav-item.dropdown > .nav-link.dropdown-toggle.active::before,
+.nav-link.dropdown-toggle:focus::before {
+  width: 100%;
+}
+
+.nav-item.dropdown:hover > .nav-link,
+.nav-item.dropdown.show > .nav-link,
+.nav-item.dropdown > .nav-link.active {
+  color: #a00000;
+}
+
+.dropdown-item {
+  position: relative;
+  color: black;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  display: block;
+  padding-left: 1.25rem;
+}
+
+.dropdown-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background-color: #a00000;
+  transition: width 0.25s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  color: #a00000 !important;
+}
+
+.dropdown-item:hover::after,
+.dropdown-item:focus::after {
+  width: 100%;
+}
+
+.dropdown-item.active {
+  color: black !important;
+}
+
+.dropdown-item.active::after {
+  width: 0 !important;
+}
+
+.dropdown-item.active:hover,
+.dropdown-item.active:focus {
+  color: #a00000 !important;
+}
+
+.dropdown-item.active:hover::after,
+.dropdown-item.active:focus::after {
+  width: 100% !important;
+}
+
+.dropdown-icon {
+  font-size: 0.7rem;
+  margin-left: 5px;
+  transition: transform 0.3s ease;
+}
+
+.nav-item.dropdown.show .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+.nav-btn.active {
+  background-color: #a00000 !important;
+  border-color: #a00000 !important;
+  display: inline-block;
+}
+
+.header-icons {
+  gap: 10px;
+  margin-left: auto;
+  margin-right: 70px; /* reduced on mobile below */
+}
+
+.icon-btn {
+  border: none;
+  background: none;
+  font-size: 1.2rem;
+  color: #000;
+}
+
+.logo-container {
+  padding-left: 60px;
+  margin-right: 50px;
+}
+
+.nav-item.dropdown > .nav-link.dropdown-toggle.active::before {
+  width: 0 !important;
+}
+
+.nav-item.dropdown > .nav-link.dropdown-toggle.active:hover::before {
+  width: 100% !important;
+}
+
+.nav-item.dropdown > .nav-link.dropdown-toggle.active {
+  color: #a00000 !important;
+}
+
+.dropdown-menu .dropdown-item:active,
+.dropdown-menu .dropdown-item.active,
+.dropdown-menu .dropdown-item:focus,
+.dropdown-menu .dropdown-item:visited {
+  background-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ====== FIX 1: keep header items on a single row on small screens ====== */
+.navbar .container {
+  flex-wrap: nowrap; /* prevents wrapping of brand + icons + toggler */
+}
+.header-icons,
+.navbar-toggler {
+  flex-shrink: 0;     /* don't let these shrink into a new line */
+}
+
+/* ==================== MOBILE (≤576px) ==================== */
+@media (max-width: 576px) {
+  .navbar {
+    padding-right: 0; /* no extra right padding */
+  }
+
+  /* FIX 2: brand smaller so everything fits comfortably */
+  .navbar-brand,
+  .navbar .navbar-brand.fs-4 {
+    font-size: 1.05rem !important; /* down from fs-4 on mobile */
+    line-height: 1.1;
+  }
+
+  /* FIX 3: push icons + toggler to the right side */
+  .logo-container {
+    padding-left: 0;
+    margin-right: auto;
+  }
+
+  /* FIX 4: compact buttons (icon-only sizing) */
+  .btn.nav-btn {
+    min-width: 36px;          /* icon-sized */
+    padding: 6px 8px;
+    font-size: 0.85rem !important;
+  }
+  /* remove the icon right-margin used for desktop text labels */
+  .btn.nav-btn .bi,
+  .btn.nav-btn .me-2 {
+    margin-right: 0 !important;
+  }
+
+  /* FIX 5: compact the group spacing */
+  .header-icons {
+    gap: 6px;
+    margin-right: 0;
+  }
+  .header-icons a {           /* override earlier mobile rule that was too big */
+    padding: 6px 8px;         /* was 40px; keep it small */
+  }
+
+  /* FIX 6: tidy up the toggler and keep it on the same line */
+  .navbar-toggler {
+    background-color: #d32f2f !important; /* red button */
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    margin-left: 6px;
+    padding: 6px 10px;        /* smaller */
+  }
+  .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Cpath%20stroke='%23ffffff'%20stroke-width='2'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M4%207h22M4%2015h22M4%2023h22'/%3E%3C/svg%3E") !important;
+  }
+
+  .icon-btn { font-size: 1rem; }
+
+  .responsive-search-icon {
+    margin-left: 0;
+    color: red !important;
+  }
+
+  .nav-link::after { bottom: -12px; }
+}
+
+/* ---- KEEP HEADER EDGE-TO-EDGE, NO LEFT GAP ---- */
+
+/* 1) Stabilize scrollbar without adding a left gutter */
+html {
+  /* was: scrollbar-gutter: stable both-edges;  -> causes left white strip */
+  scrollbar-gutter: stable;
+}
+@supports not (scrollbar-gutter: stable) {
+  html { overflow-y: scroll; }   /* fallback */
+}
+/* === prevent wrapping on all screens === */
+.navbar .container {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+/* === shrink items only on very small screens === */
+@media (max-width: 576px) {
+  .logo-container { flex:1; min-width:0; margin-right:6px; }
+  .navbar-brand   { font-size:0.95rem !important; white-space:nowrap; }
+
+  .header-icons   { gap:6px; margin-right:0; flex-shrink:1; }
+  .btn.nav-btn    { min-width:36px; padding:4px 6px; }   /* icon-only buttons */
+  .btn.nav-btn .me-2 { margin-right:0 !important; }      /* no spacing */
+  
+  .navbar-toggler { padding:5px 8px; margin-left:4px; }
+}
+
+
+
+
+
+
+
+/* /////////////////////login title /////////////////////// */
+/* Image Section */
+.image-section {
+    background: url('https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/banner3.jpg') no-repeat center center/cover;
+    height: 400px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    color: white;
+    object-fit: cover;
+    padding-top: 70px;
+}
+
+/* Dark overlay */
+.image-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.image-section h1 {
+    font-size: 35px;
+}
+
+.image-section h1,
+.breadcrumb {
+    position: relative;
+    z-index: 2;
+}
+
+
+.breadcrumb {
+    font-size: 14px;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+.breadcrumb a {
+    color: white;
+    text-decoration: none;
+    color: #f44336;
+    margin-right: 10px;
+}
+
+.image-section span {
+    margin-left: 15px;
+}
+
+@media (max-width: 576px) {
+  .image-section {
+    flex-direction: column;   
+    align-items: flex-start;  
+    justify-content: center; 
+    text-align: left;        
+    padding: 0 20px;
+    padding-top: 20px;
+  }
+
+  .breadcrumb {
+    margin-top: 10px;  
+  }
+   .image-section {
+    height: 300px;   
+    padding-top: 40px; 
+  }
+
+  .image-section h1 {
+    margin-top: 60px;
+    font-size: 28px; 
+    
+  }
+
+}
+
+
+
+:root{
+  --sk-red:#e53935;
+  --sk-navy:#222638;
+  --sk-grey:#6f7379;
+  --card:#f6f6f7;
+}
+
+body{font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif;}
+.letter-1{letter-spacing:.06em;}
+.faq-title{color:var(--sk-navy);}
+
+/* Card look like your screenshot */
+.sk-item{
+  border:0;
+  background:transparent;
+  border-radius:12px;
+  margin-bottom:18px;
+}
+.sk-btn{
+  background:var(--card);
+  border-radius:12px;
+  padding:1rem 1.1rem;
+  font-weight:600;
+  color:#000;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.03);
+}
+.sk-btn:focus{box-shadow:0 0 0 .2rem rgba(229,57,53,.12);}
+.accordion-button:focus{box-shadow:none;}
+.accordion-button:not(.collapsed){background:var(--card); color:#000;}
+.accordion-button.collapsed{box-shadow:none;}
+
+/* Remove default caret */
+.accordion-button::after{display:none;}
+
+/* Custom icons: chevron when closed, red X when open */
+.acc-icon{display:inline-flex; align-items:center; gap:.25rem; font-size:1rem;}
+.acc-icon .bi-x-lg{display:none; color:var(--sk-red);}
+.accordion-button:not(.collapsed) .acc-icon .bi-chevron-down{display:none;}
+.accordion-button:not(.collapsed) .acc-icon .bi-x-lg{display:inline-block;}
+
+/* Body text block */
+.sk-body{
+  background:#fff;
+  border:1px solid rgba(0,0,0,.05);
+  border-radius:12px;
+  margin-top:.5rem;
+  color:var(--sk-grey);
+  line-height:1.7;
+}
+
+/* Back-to-top button */
+.to-top-btn{
+  position:fixed; right:18px; bottom:18px;
+  width:48px; height:48px; display:flex;
+  align-items:center; justify-content:center;
+  z-index:1050; display:none;
+}
+
+/* Spacing on small screens */
+@media (max-width: 575.98px){
+  .faq-hero{ padding-top: 2.25rem; padding-bottom: 3rem; }
+  .sk-btn{ padding: .9rem 1rem; }
+}
+
+
+
+
+/* Narrower box width */
+.faq-boxes{
+  margin-inline: auto;
+}
+
+/* Set a cap so the boxes look slimmer on larger screens */
+@media (min-width: 992px){      /* lg and up */
+  .faq-boxes{ max-width: 760px; }
+}
+@media (min-width: 1200px){     /* xl and up */
+  .faq-boxes{ max-width: 780px; } /* small nudge if you want a hair wider */
+}
+
+/* Lighter grey card backgrounds + lighter text */
+.sk-btn{
+  background: #f2f2f3 !important;   /* lighter than before */
+  color: #3f4550;                    /* softened (not jet black) */
+}
+.sk-btn:hover{ background:#efeff0; }
+
+.sk-body{
+  background: #fbfbfc;               /* very light for the open panel */
+  border-color: rgba(0,0,0,.04);
+  color: #747d88;                     /* lighter content text */
+}
+
+/* Slightly soften the chevron/close icon */
+.acc-icon i{ color:#7e8691; }
+
+
+
+/* Make the whole FAQ block narrower & centered */
+.faq-wrap{
+  width: 100%;
+  max-width: 640px;   /* <- make smaller or bigger as you like */
+  margin: 0 auto;     /* center it */
+}
+
+/* Optional: even narrower on very large screens */
+@media (min-width: 1200px){
+  .faq-wrap{ max-width: 680px; }
+}
+/* Make ONLY the dropdown icons red (both chevron + x) */
+.faq-accordion .acc-icon i {
+  color: #e53935 !important;
+}
+
+/* Keep them red on hover/focus too */
+.faq-accordion .accordion-button:hover .acc-icon i,
+.faq-accordion .accordion-button:focus .acc-icon i {
+  color: #e53935 !important;
+}
+
+
+
+/* ////////// FOOTER //////////////// */
+
+
+.footer {
+    background-color: #000;
+    color: #fff;
+    padding: 90px 120px 90px;
+}
+
+.footer h5 {
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.footer a {
+    color: #777575;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.footer a:hover {
+    color: #fff;
+}
+
+.footer .social-icons a {
+    font-size: 16px;
+    color: #fff;
+    background-color: #e60023;
+    padding: 8px 10px;
+    margin-left: 10px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.start {
+    margin-bottom: 70px;
+}
+
+.address {
+    color: #777575;
+    line-height: 40px;
+}
+
+.last {
+    color: #777575;
+    width: 500px;
+}
+
+.footer .payment-icons img {
+    width: 45px;
+    margin: 5px;
+    background: #fff;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    margin-top: 30px;
+    padding-top: 15px;
+    font-size: 14px;
+}
+/* ===== Footer responsiveness (mobile-first tweaks only) ===== */
+@media (max-width: 991.98px) {
+  /* Offer heading size & spacing like screenshots */
+  .footer .start { margin-bottom: 40px; }
+  .footer .start h2 { 
+    font-weight: 700;
+    line-height: 1.25;
+    font-size: clamp(1.25rem, 2.8vw + .6rem, 2rem); /* scales nicely */
+    margin: 0;
+  }
+
+  /* Lists: comfortable spacing on phones */
+  .footer h5 { margin-bottom: 14px; }
+  .footer a { margin-bottom: 12px; }
+
+  /* Address block: remove huge line height on mobile */
+  .footer .address { line-height: 1.8; }
+
+  /* Payment icons wrap neatly and don’t oversize */
+  .footer .payment-icons { 
+    gap: 6px;
+    justify-content: flex-start; /* same as screenshots (left aligned) */
+  }
+  .footer .payment-icons img { width: 40px; padding: 4px; }
+
+  /* Footer paddings like screenshots */
+  .footer { padding: 60px 16px 70px; }
+
+  /* Bottom bar: prevent overflow from fixed width .last */
+  .footer .last { width: auto; }
+  .footer-bottom { 
+    gap: 10px;
+    padding-top: 14px;
+  }
+}
+
+/* Ultra-small phones (≤360px): compact icons a touch more */
+@media (max-width: 360px) {
+  .footer .payment-icons img { width: 36px; padding: 4px; }
+  .footer { padding-left: 14px; padding-right: 14px; }
+}
+
+
+
+
+
+
+
+
+/* ///////////////search overlay////////////////// */
+/* Center overlay content */
+.search-overlay {
+  display: none !important; /* Hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  z-index: 2000;
+
+  /* ✅ Center content in middle of screen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* Only show when JS adds this class */
+#searchOverlay.is-open {
+  display: flex !important;
+}
+
+.search-overlay-content {
+
+  padding: 30px;
+  border-radius: 8px;
+  width: 75%;                 /* ✅ increase width */
+  max-width: 800px;           /* prevent too large on big screens */
+  margin: auto;               /* center horizontally */
+}
+
+/* ✅ Keep heading left-aligned inside the box */
+.search-overlay-content h2 {
+  text-align: left;
+  margin-bottom: 20px;
+    color: white;
+}
+
+/* Search input style */
+.search-overlay-content .form-control {
+  border: none;
+  border-bottom: 2px solid white;
+  border-radius: 0;
+  background: transparent;
+  color: white;
+  font-size: 18px;
+}
+
+/* Focus effect → red underline */
+.search-overlay-content .form-control:focus {
+  border-bottom: 2px solid red;
+  box-shadow: none;
+  background: transparent;
+  color: white;
+}
+.search-overlay-content .form-control::placeholder {
+  color: #ccc;   /* ✅ light grey placeholder */
+  opacity: 1;    /* ensure full visibility */
+}
+
+/* Close button */
+.search-overlay .close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  cursor: pointer;
+  color: white;
+}
+.search-overlay .close-btn:hover {
+  color: red;
+}
+.search-overlay-content .btn {
+  background: transparent;   /* no background change */
+  border: none;
+  color: white;              /* icon color white by default */
+  font-size: 1.2rem;         /* make icon clear */
+  transition: color 0.3s ease;
+}
+
+.search-overlay-content .btn:hover {
+  color: red;                /* ✅ icon turns red on hover */
+}
+/* Back-to-top button */
+.to-top-btn{
+  position:fixed; right:18px; bottom:18px;
+  width:48px; height:48px; display:flex;
+  align-items:center; justify-content:center;
+  z-index:1050; display:none;
+}
+
+/* Spacing on small screens */
+@media (max-width: 575.98px){
+  .faq-hero{ padding-top: 2.25rem; padding-bottom: 3rem; }
+  .sk-btn{ padding: .9rem 1rem; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* /////////////////////Dark////////// */
+
+body.dark-mode .nav-item.dropdown .dropdown-menu {
+    background-color: #000; /* Black background */
+    color: #fff; /* White text */
+}
+
+body.dark-mode .nav-item.dropdown .dropdown-item {
+    color: #fff; /* White text for each item */
+}
+
+body.dark-mode .nav-item.dropdown .dropdown-item:hover {
+    background-color: transparent; /* Slight hover effect */
+    color: #d32f2f;
+}
+/* Fix active item */
+body.dark-mode .nav-item.dropdown .dropdown-item.active {
+    background-color: #222; /* keep same hover bg */
+    color: red !important;  /* force red text */
+}
+
+body.dark-mode {
+  background-color: #000 !important;
+  color: #f1f1f1 !important;
+}
+body.dark-mode .logo-kart {
+  color: #fff !important;
+}
+body.dark-mode .navbar,
+body.dark-mode .footer,
+body.dark-mode .card {
+  background-color: #000 !important;
+  color: #f1f1f1 !important;
+}
+body.dark-mode section{
+  background-color: #000 !important;
+  color: white !important;
+}
+body.dark-mode #darkToggleBtn i {
+  color: #fff !important;
+
+}
+
+/* Example for navbar */
+body.dark-mode .navbar {
+  background-color: #1e1e1e;
+}
+
+body.dark-mode .navbar .nav-link {
+  color: #ddd;
+}
+
+body.dark-mode .navbar .nav-link:hover {
+  color: #fff;
+}
+
+/* DARK MODE GLOBAL OVERRIDES */
+body.dark-mode {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+/* Make all headings, paragraphs, links, etc. white in dark mode */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6,
+body.dark-mode p,
+body.dark-mode a,
+body.dark-mode span,
+body.dark-mode li {
+  color: #fff !important;
+}
+
+/* Navbar and footer inherit black background in dark mode */
+body.dark-mode .navbar,
+body.dark-mode footer,
+body.dark-mode .shipping {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+/* Card-like containers (Bootstrap cards, your product cards, testimonial cards, etc.) */
+body.dark-mode .card,
+body.dark-mode .product-card,
+body.dark-mode .testimonial-card {
+  background-color: #000 !important;  /* slightly lighter than pure black for contrast */
+  color: #fff !important;
+  border-color: #222 !important;
+}
+
+/* Buttons keep their theme (e.g., danger = red) */
+body.dark-mode .btn {
+  color: #fff;
+}
+/* Dark mode inputs */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #000 !important;
+  color: #fff !important;
+  border: 1px solid #555 !important;
+  outline: none !important; /* remove default blue glow */
+}
+
+/* On click (focus), border turns red */
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus {
+  border-color: red !important;
+  box-shadow: 0 0 5px red; /* optional glowing effect */
+}
+/* Dark Mode Breadcrumb */
+body.dark-mode .breadcrumb a[href="index.html"] {
+    color: red !important; /* Home link red in dark mode */
+}
+
+body.dark-mode .breadcrumb {
+    color: #fff; /* Optional: other breadcrumb text white */
+}
+/* -----FAQ DM------ */
+/* Dark Mode FAQ Section */
+body.dark-mode .faq-hero {
+    background-color: #000 !important; /* Black background */
+    color: #fff !important;           /* White text */
+}
+
+/* FAQ heading & subtitle */
+body.dark-mode .faq-hero .text-danger {
+    color: #ff4d4d !important; /* Keep the small "ASK QUESTIONS?" red */
+}
+
+body.dark-mode .faq-hero .faq-title {
+    color: #fff !important; /* FAQ title white */
+}
+
+/* Accordion items */
+body.dark-mode .faq-hero .accordion-item {
+    background-color: #000 !important; /* Remove default white */
+    border: none !important;           /* No border */
+}
+
+/* Accordion buttons */
+body.dark-mode .faq-hero .accordion-button {
+    background-color: #000 !important; /* Black button bg */
+    color: #fff !important;            /* White text */
+    border: none !important;           /* Remove default border */
+    box-shadow: none !important;       /* Remove default shadow */
+}
+
+/* Accordion buttons when collapsed */
+body.dark-mode .faq-hero .accordion-button:not(.collapsed) {
+    background-color: #111 !important; /* Slightly lighter when expanded */
+    color: #fff !important;
+}
+
+/* Accordion body content */
+body.dark-mode .faq-hero .accordion-body {
+    background-color: #000 !important; /* Black body */
+    color: #fff !important;            /* White text */
+    border: none !important;           /* No borders */
+}
+
+/* Accordion icons */
+body.dark-mode .faq-hero .acc-icon i {
+    color: #fff !important; /* White icons */
+}

@@ -1,0 +1,987 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html, body {
+  overflow-x: hidden;
+}
+
+
+/* --------------- HEADER --------------- */
+
+.navbar-nav > .nav-item > .nav-link {
+  font-size: 0.7rem;
+}
+
+.navbar-nav,
+.navbar-nav .nav-item {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+/* .responsive-search-icon {
+  margin-left: 45px;
+} */
+
+
+.navbar .responsive-search-icon svg{
+    stroke: currentColor;
+    stroke-width: 3.2;       /* bold base */
+    fill: none;
+    display: block;
+    width: 22px; height: 22px;
+    transition: transform .2s ease, stroke-width .2s ease, color .2s ease;
+    margin-left: 20px;
+  }
+  /* When your JS adds .active-search on scroll */
+  .navbar .responsive-search-icon.active-search svg{
+    color: #dc3545 !important;  /* red on scroll */
+    stroke-width: 4 !important; /* extra bold */
+    transform: scale(1.08);
+  }
+
+.btn.nav-btn {
+  min-width: 110px;
+  justify-content: center;
+  font-size: 0.8rem !important;
+  font-weight: 600;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  color: black;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.navbar-nav > .nav-item > .nav-link:hover,
+.navbar-nav > .nav-item > .nav-link:focus {
+  color: #a00000;
+}
+
+.nav-link.active {
+  color: #a00000 !important;
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.navbar-nav > .nav-item > .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2px;
+  width: 0;
+  background-color: #a00000;
+  transition: width 0.25s ease;
+  border-radius: 2px;
+}
+
+.navbar-nav > .nav-item > .nav-link:hover::after,
+.navbar-nav > .nav-item > .nav-link:focus::after,
+.navbar-nav > .nav-item > .nav-link.active::after {
+  width: 75%;
+}
+
+.nav-link:hover::after,
+.nav-link:focus::after {
+  width: 100%;
+}
+
+.nav-link.dropdown-toggle::after {
+  display: none !important;
+}
+
+.nav-link.dropdown-toggle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  height: 2px;
+  width: 0;
+  background-color: #a00000;
+  transition: width 0.25s ease;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.nav-item.dropdown:hover > .nav-link.dropdown-toggle::before,
+.nav-item.dropdown.show > .nav-link.dropdown-toggle::before,
+.nav-item.dropdown > .nav-link.dropdown-toggle.active::before,
+.nav-link.dropdown-toggle:focus::before {
+  width: 100%;
+}
+
+.nav-item.dropdown:hover > .nav-link,
+.nav-item.dropdown.show > .nav-link,
+.nav-item.dropdown > .nav-link.active {
+  color: #a00000;
+}
+
+.dropdown-item {
+  position: relative;
+  color: black;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  display: block;
+  padding-left: 1.25rem;
+}
+
+.dropdown-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background-color: #a00000;
+  transition: width 0.25s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  color: #a00000 !important;
+}
+
+.dropdown-item:hover::after,
+.dropdown-item:focus::after {
+  width: 100%;
+}
+
+.dropdown-item.active {
+  color: black !important;
+}
+
+.dropdown-item.active::after {
+  width: 0 !important;
+}
+
+.dropdown-item.active:hover,
+.dropdown-item.active:focus {
+  color: #a00000 !important;
+}
+
+.dropdown-item.active:hover::after,
+.dropdown-item.active:focus::after {
+  width: 100% !important;
+}
+
+.dropdown-icon {
+  font-size: 0.7rem;
+  margin-left: 5px;
+  transition: transform 0.3s ease;
+}
+
+.nav-item.dropdown.show .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+.nav-btn.active {
+  background-color: #a00000 !important;
+  border-color: #a00000 !important;
+  display: inline-block;
+}
+
+.header-icons {
+  gap: 10px;
+  margin-left: auto;
+  margin-right: 70px; /* reduced on mobile below */
+}
+
+.icon-btn {
+  border: none;
+  background: none;
+  font-size: 1.2rem;
+  color: #000;
+}
+
+.logo-container {
+  padding-left: 60px;
+  margin-right: 50px;
+}
+
+.nav-item.dropdown > .nav-link.dropdown-toggle.active::before {
+  width: 0 !important;
+}
+
+.nav-item.dropdown > .nav-link.dropdown-toggle.active:hover::before {
+  width: 100% !important;
+}
+
+.nav-item.dropdown > .nav-link.dropdown-toggle.active {
+  color: #a00000 !important;
+}
+
+.dropdown-menu .dropdown-item:active,
+.dropdown-menu .dropdown-item.active,
+.dropdown-menu .dropdown-item:focus,
+.dropdown-menu .dropdown-item:visited {
+  background-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ====== FIX 1: keep header items on a single row on small screens ====== */
+.navbar .container {
+  flex-wrap: nowrap; /* prevents wrapping of brand + icons + toggler */
+}
+.header-icons,
+.navbar-toggler {
+  flex-shrink: 0;     /* don't let these shrink into a new line */
+}
+
+/* ==================== MOBILE (≤576px) ==================== */
+@media (max-width: 576px) {
+  .navbar {
+    padding-right: 0; /* no extra right padding */
+  }
+
+  /* FIX 2: brand smaller so everything fits comfortably */
+  .navbar-brand,
+  .navbar .navbar-brand.fs-4 {
+    font-size: 1.05rem !important; /* down from fs-4 on mobile */
+    line-height: 1.1;
+  }
+
+  /* FIX 3: push icons + toggler to the right side */
+  .logo-container {
+    padding-left: 0;
+    margin-right: auto;
+  }
+
+  /* FIX 4: compact buttons (icon-only sizing) */
+  .btn.nav-btn {
+    min-width: 36px;          /* icon-sized */
+    padding: 6px 8px;
+    font-size: 0.85rem !important;
+  }
+  /* remove the icon right-margin used for desktop text labels */
+  .btn.nav-btn .bi,
+  .btn.nav-btn .me-2 {
+    margin-right: 0 !important;
+  }
+
+  /* FIX 5: compact the group spacing */
+  .header-icons {
+    gap: 6px;
+    margin-right: 0;
+  }
+  .header-icons a {           /* override earlier mobile rule that was too big */
+    padding: 6px 8px;         /* was 40px; keep it small */
+  }
+
+  /* FIX 6: tidy up the toggler and keep it on the same line */
+  .navbar-toggler {
+    background-color: #d32f2f !important; /* red button */
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    margin-left: 6px;
+    padding: 6px 10px;        /* smaller */
+  }
+  .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Cpath%20stroke='%23ffffff'%20stroke-width='2'%20stroke-linecap='round'%20stroke-miterlimit='10'%20d='M4%207h22M4%2015h22M4%2023h22'/%3E%3C/svg%3E") !important;
+  }
+
+  .icon-btn { font-size: 1rem; }
+
+  .responsive-search-icon {
+    margin-left: 0;
+    color: red !important;
+  }
+
+  .nav-link::after { bottom: -12px; }
+}
+
+/* ---- KEEP HEADER EDGE-TO-EDGE, NO LEFT GAP ---- */
+
+/* 1) Stabilize scrollbar without adding a left gutter */
+html {
+  /* was: scrollbar-gutter: stable both-edges;  -> causes left white strip */
+  scrollbar-gutter: stable;
+}
+@supports not (scrollbar-gutter: stable) {
+  html { overflow-y: scroll; }   /* fallback */
+}
+/* === prevent wrapping on all screens === */
+.navbar .container {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+/* === shrink items only on very small screens === */
+@media (max-width: 576px) {
+  .logo-container { flex:1; min-width:0; margin-right:6px; }
+  .navbar-brand   { font-size:0.95rem !important; white-space:nowrap; }
+
+  .header-icons   { gap:6px; margin-right:0; flex-shrink:1; }
+  .btn.nav-btn    { min-width:36px; padding:4px 6px; }   /* icon-only buttons */
+  .btn.nav-btn .me-2 { margin-right:0 !important; }      /* no spacing */
+  
+  .navbar-toggler { padding:5px 8px; margin-left:4px; }
+}
+
+
+
+
+
+
+
+
+
+/* /////////////////////login title /////////////////////// */
+/* Image Section */
+.image-section {
+    background: url('https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/banner3.jpg') no-repeat center center/cover;
+    height: 400px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    color: white;
+    object-fit: cover;
+    padding-top: 70px;
+}
+
+/* Dark overlay */
+.image-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.image-section h1 {
+    font-size: 35px;
+}
+
+.image-section h1,
+.breadcrumb {
+    position: relative;
+    z-index: 2;
+}
+
+
+.breadcrumb {
+    font-size: 14px;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+.breadcrumb a {
+    color: white;
+    text-decoration: none;
+    color: #f44336;
+    margin-right: 10px;
+}
+
+.image-section span {
+    margin-left: 15px;
+}
+@media (max-width: 576px) {
+  .image-section {
+    flex-direction: column;   
+    align-items: flex-start;  
+    justify-content: center; 
+    text-align: left;        
+    padding: 0 20px;
+    padding-top: 20px;
+  }
+
+  .breadcrumb {
+    margin-top: 10px;  
+  }
+   .image-section {
+    height: 300px;   
+    padding-top: 40px; 
+  }
+
+  .image-section h1 {
+    margin-top: 60px;
+    font-size: 28px; 
+    
+  }
+
+}
+
+
+
+
+
+
+
+
+/* ============ Contact page tweaks per screenshots ============ */
+
+/* 1) Make "GET IN TOUCH" and the big title a bit smaller */
+#contact-page .letter-1{
+  letter-spacing:.08em;
+  font-size:.85rem;                 /* smaller than before */
+  text-transform:uppercase;
+}
+#contact-page h2{
+  font-weight:800;
+  line-height:1.25;
+  /* slightly shorter than before; stays responsive */
+  font-size:clamp(24px, 1.2vw + 22px, 40px);
+}
+
+/* 2) Grey body text under each heading */
+.contact-text{ color:#6f7379; }     /* address text (no hover change) */
+
+/* numbers & emails: grey by default, red on hover */
+.contact-link{
+  color:#6f7379;
+  text-decoration:none;
+  transition:color .2s ease;
+}
+.contact-link:hover{ color:#e53935; }
+
+/* 3) Shaded inputs: light grey background + grey text/placeholder
+      and consistent heights like the screenshot */
+.form-soft{
+  background:#f6f6f7;               /* soft grey, not dark */
+  color:#50555b;                    /* grey text color in fields */
+  border:0;
+  border-radius:.75rem;
+  padding:1rem 1.1rem;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.04);
+}
+.form-soft::placeholder{            /* grey placeholders */
+  color:#8c9096;
+  opacity:1;
+}
+input.form-control.form-soft{ height:56px; }  /* input height */
+textarea.form-control.form-soft{ min-height:220px; }
+
+/* keep your existing styles */
+.icon-pill{
+  width:80%;height:80%;display:inline-flex;align-items:center;justify-content:center;
+  background:#e53935;color:#fff;border-radius:100%;font-size:1.25rem;flex:0 0 56px;
+}
+.to-top-btn{
+  position:fixed;right:18px;bottom:18px;width:48px;height:48px;display:flex;
+  align-items:center;justify-content:center;z-index:1050;
+}
+
+/* perfect circular icon background */
+.icon-pill{
+  --size: 56px;                 /* tweak once here */
+  width: var(--size);
+  height: var(--size);
+  min-width: var(--size);       /* prevents squish in flex */
+  flex: 0 0 var(--size);
+  aspect-ratio: 1 / 1;          /* extra safety: always a square */
+  display: inline-grid;
+  place-items: center;
+  background: #e53935;          /* red */
+  color: #fff;
+  border-radius: 50%;           /* circle */
+  font-size: 1.25rem;           /* icon size */
+  line-height: 1;
+}
+
+/* optional: scale down on very small screens */
+@media (max-width: 576px){
+  .icon-pill{ --size: 48px; }
+}
+
+
+
+#contact-page{ padding-top:clamp(56px, 7vh, 88px); }
+
+
+/* One-liner to recolor all form boxes */
+input.form-soft, textarea.form-soft, select.form-soft { background: #f1f1f1 !important; }
+
+/* Optional: turn white on focus, like your screenshot */
+input.form-soft:focus, textarea.form-soft:focus, select.form-soft:focus { background: #fff !important; }
+
+/* ===== Make all form fields square + a bit taller ===== */
+input.form-soft,
+textarea.form-soft,
+select.form-soft{
+  border-radius: 0 !important;   /* sharp corners */
+}
+
+input.form-soft{                 /* a little taller */
+  height: 62px;                  /* was ~56px */
+}
+
+textarea.form-soft{
+  min-height: 260px;             /* a touch taller */
+}
+
+/* ===== Match the button look/size like the screenshot ===== */
+.contact-form .btn-danger{
+  padding: .9rem 1.75rem;        /* bigger button */
+  border-radius: .65rem;         /* soft rounded corners (button only) */
+  font-weight: 700;
+}
+/* Remove borders/lines from all form textboxes */
+input.form-soft,
+textarea.form-soft,
+select.form-soft{
+  border: none !important;
+  box-shadow: none !important;   /* removes the faint inset line */
+  outline: none !important;
+}
+
+/* Keep it clean on focus too (no Bootstrap ring) */
+input.form-soft:focus,
+textarea.form-soft:focus,
+select.form-soft:focus{
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.forsize{
+    font-size: 3px;
+}
+/* Softer, dark-gray placeholders (a bit lighter than jet black) */
+#contact-page .form-soft::placeholder { 
+  color: #555;      /* tweak to #5a5a5a or rgba(0,0,0,.65) if you want */
+  opacity: 1;       /* ensure consistent intensity across browsers */
+}
+
+/* (Optional vendor fallbacks) */
+#contact-page .form-soft::-webkit-input-placeholder { color: #727272; }
+#contact-page .form-soft::-moz-placeholder { color: #555; opacity: 1; }
+#contact-page .form-soft:-ms-input-placeholder { color: #555; }
+#contact-page .form-soft::-ms-input-placeholder { color: #555; }
+
+/* ========== Info cards: slightly smaller + move right ========== */
+
+/* Smaller icons + text inside the three cards */
+#contact-page .icon-pill{
+  width: 44px;
+  height: 44px;
+  font-size: 1rem;
+}
+
+#contact-page .container > .row:first-of-type h6{   /* card headings */
+  font-size: 1.1rem;
+  margin-bottom: .25rem;
+}
+#contact-page .container > .row:first-of-type p{    /* grey lines */
+  font-size: 1rem;
+}
+
+/* Nudge the whole row to the right on desktop, like the screenshot */
+@media (min-width: 992px){
+  #contact-page .container > .row:first-of-type{
+    padding-left: 1.75rem;        /* shift right */
+    --bs-gutter-x: 1.25rem;       /* slightly tighter spacing between columns */
+  }
+}
+@media (min-width: 1200px){
+  #contact-page .container > .row:first-of-type{
+    padding-left: 2.25rem;        /* a touch more on wide screens */
+  }
+}
+/* Margin-top above the Address/Call/Mail cards row */
+#contact-page .container h2 + .row { 
+  margin-top: 24px;            /* tweak value as you like */
+}
+/* Map width = form width (780px), centered; a bit shorter on desktop */
+#contact-page .map-match{
+  max-width: 1140px;   /* same as your .contact-form max width */
+  width: 100%;
+  --bs-aspect-ratio: 35%;  /* shorter than 16:9; tweak if you like */
+}
+
+/* Keep normal height on small screens */
+@media (max-width: 575.98px){
+  #contact-page .map-match{ --bs-aspect-ratio: 100%; } /* 16:9 */
+}
+
+/* Space between the map and the footer */
+#contact-page .map-match{
+  margin-bottom: 3rem;   /* ≈48px */
+}
+
+@media (min-width: 992px){
+  #contact-page .map-match{
+    margin-bottom: 3 rem;  /* ≈72px on desktop */
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+  /* ////////// FOOTER //////////////// */
+
+ .footer {
+      background-color: #000;
+      color: #fff;
+      padding: 90px 20px 90px;
+    }
+    .footer h5 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .footer a {
+      color: #777575;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .footer a:hover {
+      color: #fff;
+    }
+    .footer .social-icons a {
+      font-size: 16px;
+      color: #fff;
+      background-color: #e60023;
+      padding: 8px 10px;
+      margin-left: 10px;
+      border-radius: 5px;
+      display: inline-block;
+    }
+    .start{
+      margin-bottom: 70px;
+    }
+    .address{
+      color: #777575;
+      line-height: 50px;
+    }
+.last{
+      color: #777575;
+      width: 500px;
+    }
+
+    .footer .payment-icons img {
+      width: 45px;
+      margin: 5px;
+      background: #fff;
+      padding: 5px;
+      border-radius: 5px;
+    }
+    .footer-bottom {
+      border-top: 1px solid #333;
+      margin-top: 30px;
+      padding-top: 15px;
+      font-size: 14px;
+    }
+
+    /* ===== Footer responsiveness (mobile-first tweaks only) ===== */
+@media (max-width: 991.98px) {
+  /* Offer heading size & spacing like screenshots */
+  .footer .start { margin-bottom: 40px; }
+  .footer .start h2 { 
+    font-weight: 700;
+    line-height: 1.25;
+    font-size: clamp(1.25rem, 2.8vw + .6rem, 2rem); /* scales nicely */
+    margin: 0;
+  }
+
+  /* Lists: comfortable spacing on phones */
+  .footer h5 { margin-bottom: 14px; }
+  .footer a { margin-bottom: 12px; }
+
+  /* Address block: remove huge line height on mobile */
+  .footer .address { line-height: 1.8; }
+
+  /* Payment icons wrap neatly and don’t oversize */
+  .footer .payment-icons { 
+    gap: 6px;
+    justify-content: flex-start; /* same as screenshots (left aligned) */
+  }
+  .footer .payment-icons img { width: 40px; padding: 4px; }
+
+  /* Footer paddings like screenshots */
+  .footer { padding: 60px 16px 70px; }
+
+  /* Bottom bar: prevent overflow from fixed width .last */
+  .footer .last { width: auto; }
+  .footer-bottom { 
+    gap: 10px;
+    padding-top: 14px;
+  }
+}
+
+/* Ultra-small phones (≤360px): compact icons a touch more */
+@media (max-width: 360px) {
+  .footer .payment-icons img { width: 36px; padding: 4px; }
+  .footer { padding-left: 14px; padding-right: 14px; }
+}
+
+
+
+
+
+
+
+/* ///////////////search overlay////////////////// */
+/* Center overlay content */
+.search-overlay {
+  display: none !important; /* Hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  z-index: 2000;
+
+  /* ✅ Center content in middle of screen */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* Only show when JS adds this class */
+#searchOverlay.is-open {
+  display: flex !important;
+}
+
+.search-overlay-content {
+
+  padding: 30px;
+  border-radius: 8px;
+  width: 75%;                 /* ✅ increase width */
+  max-width: 800px;           /* prevent too large on big screens */
+  margin: auto;               /* center horizontally */
+}
+
+/* ✅ Keep heading left-aligned inside the box */
+.search-overlay-content h2 {
+  text-align: left;
+  margin-bottom: 20px;
+    color: white;
+}
+
+/* Search input style */
+.search-overlay-content .form-control {
+  border: none;
+  border-bottom: 2px solid white;
+  border-radius: 0;
+  background: transparent;
+  color: white;
+  font-size: 18px;
+}
+
+/* Focus effect → red underline */
+.search-overlay-content .form-control:focus {
+  border-bottom: 2px solid red;
+  box-shadow: none;
+  background: transparent;
+  color: white;
+}
+.search-overlay-content .form-control::placeholder {
+  color: #ccc;   /* ✅ light grey placeholder */
+  opacity: 1;    /* ensure full visibility */
+}
+
+/* Close button */
+.search-overlay .close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  cursor: pointer;
+  color: white;
+}
+.search-overlay .close-btn:hover {
+  color: red;
+}
+.search-overlay-content .btn {
+  background: transparent;   /* no background change */
+  border: none;
+  color: white;              /* icon color white by default */
+  font-size: 1.2rem;         /* make icon clear */
+  transition: color 0.3s ease;
+}
+
+.search-overlay-content .btn:hover {
+  color: red;                /* ✅ icon turns red on hover */
+}
+/* Back-to-top button */
+.to-top-btn{
+  position:fixed; right:18px; bottom:18px;
+  width:48px; height:48px; display:flex;
+  align-items:center; justify-content:center;
+  z-index:1050; display:none;
+}
+
+/* Spacing on small screens */
+@media (max-width: 575.98px){
+  .faq-hero{ padding-top: 2.25rem; padding-bottom: 3rem; }
+  .sk-btn{ padding: .9rem 1rem; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* /////////////////////Dark////////// */
+/* Dark Mode Breadcrumb */
+body.dark-mode .breadcrumb a[href="index.html"] {
+    color: red !important; /* Home link red in dark mode */
+}
+
+body.dark-mode .breadcrumb {
+    color: #fff; /* Optional: other breadcrumb text white */
+}
+
+body.dark-mode .nav-item.dropdown .dropdown-menu {
+    background-color: #000; /* Black background */
+    color: #fff; /* White text */
+}
+
+body.dark-mode .nav-item.dropdown .dropdown-item {
+    color: #fff; /* White text for each item */
+}
+
+body.dark-mode .nav-item.dropdown .dropdown-item:hover {
+    background-color: transparent; /* Slight hover effect */
+    color: #d32f2f;
+}
+/* Fix active item */
+body.dark-mode .nav-item.dropdown .dropdown-item.active {
+    background-color: #222; /* keep same hover bg */
+    color: red !important;  /* force red text */
+}
+
+body.dark-mode {
+  background-color: #000 !important;
+  color: #f1f1f1 !important;
+}
+body.dark-mode .logo-kart {
+  color: #fff !important;
+}
+body.dark-mode .navbar,
+body.dark-mode .footer,
+body.dark-mode .card {
+  background-color: #000 !important;
+  color: #f1f1f1 !important;
+}
+body.dark-mode section{
+  background-color: #000 !important;
+  color: white !important;
+}
+body.dark-mode #darkToggleBtn i {
+  color: #fff !important;
+
+}
+
+/* Example for navbar */
+body.dark-mode .navbar {
+  background-color: #1e1e1e;
+}
+
+body.dark-mode .navbar .nav-link {
+  color: #ddd;
+}
+
+body.dark-mode .navbar .nav-link:hover {
+  color: #fff;
+}
+
+/* DARK MODE GLOBAL OVERRIDES */
+body.dark-mode {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+/* Make all headings, paragraphs, links, etc. white in dark mode */
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6,
+body.dark-mode p,
+body.dark-mode a,
+body.dark-mode span,
+body.dark-mode li {
+  color: #fff !important;
+}
+
+/* Navbar and footer inherit black background in dark mode */
+body.dark-mode .navbar,
+body.dark-mode footer,
+body.dark-mode .shipping {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+/* Card-like containers (Bootstrap cards, your product cards, testimonial cards, etc.) */
+body.dark-mode .card,
+body.dark-mode .product-card,
+body.dark-mode .testimonial-card {
+  background-color: #000 !important;  /* slightly lighter than pure black for contrast */
+  color: #fff !important;
+  border-color: #222 !important;
+}
+
+/* Buttons keep their theme (e.g., danger = red) */
+body.dark-mode .btn {
+  color: #fff;
+}
+/* Dark mode inputs */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #000 !important;
+  color: #fff !important;
+  border: 1px solid #555 !important;
+  outline: none !important; /* remove default blue glow */
+}
+
+/* On click (focus), border turns red */
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus {
+  border-color: red !important;
+  box-shadow: 0 0 5px red; /* optional glowing effect */
+}
+/* ///form.. */
+/* Dark Mode Contact Form Inputs */
+body.dark-mode .contact-form .form-control.form-soft,
+body.dark-mode .contact-form textarea.form-control.form-soft {
+    background-color: #000 !important; /* Black background */
+    color: #fff !important;           /* White text */
+    border: 1px solid #555 !important; /* Default border */
+}
+
+/* On focus / click */
+body.dark-mode .contact-form .form-control.form-soft:focus,
+body.dark-mode .contact-form textarea.form-control.form-soft:focus {
+    background-color: #000 !important; /* Keep background black */
+    color: #fff !important;            /* Keep text white */
+    border-color: red !important;      /* Red border */
+    box-shadow: 0 0 0 0.2rem rgba(255,0,0,0.25) !important; /* optional glow */
+}

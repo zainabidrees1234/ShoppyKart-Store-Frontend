@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <link rel="stylesheet" href="blogsingle.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+
+    <!-- ////////////////// HEADER /////////////////// -->
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top shadow-sm py-4">
+        <div class="container">
+
+            <div class="logo-container">
+                <a class="navbar-brand fs-4 fw-bold" href="index.html">
+                    <span class="text-danger">SHOPPY</span>KART
+                </a>
+            </div>
+
+            <div class="d-flex align-items-center header-icons order-lg-3">
+                <a href="login.html" class="btn btn-danger btn-sm d-flex align-items-center me-1 nav-btn" id="loginBtn">
+                    <i class="bi bi-person-fill me-2"></i> <span class="d-none d-md-inline">Login</span>
+                </a>
+                <a href="cartpage.html" class="btn btn-danger btn-sm d-flex align-items-center me-1 nav-btn" id="cartBtn">
+                    <i class="bi bi-cart-fill me-2"></i> <span class="d-none d-md-inline">Cart</span>
+                </a>
+               <button id="darkToggleBtn" class="icon-btn" aria-label="Toggle dark mode">
+  <i id="darkIcon" class="bi bi-moon fw-bold" aria-hidden="true"></i>
+</button>
+            </div>
+
+            <button class="navbar-toggler order-lg-4" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav text-center mb-lg-0 w-100 w-lg-auto justify-content-start">
+                    <li class="nav-item"><a class="nav-link fw-bold" href="index.html">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold" href="about.html">ABOUT</a></li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-bold" href="#" data-bs-toggle="dropdown">
+                            PRODUCTS <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </a>
+
+                        <ul class="dropdown-menu text-center">
+                            <li><a class="dropdown-item fw-bold" href="products.html">Products</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item fw-bold" href="productsingle.html">Products Single</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item fw-bold" href="cartpage.html">Cart Page</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-bold" href="#" data-bs-toggle="dropdown">
+                            PAGES <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </a>
+
+                        <ul class="dropdown-menu text-center">
+                            <li><a class="dropdown-item fw-bold" href="blogpage.html">Blog Page</a></li>
+                            <li><a class="dropdown-item fw-bold" href="blogsingle.html">Blog Single</a></li>
+                            <li><a class="dropdown-item fw-bold" href="#">Elements</a></li>
+                            <li><a class="dropdown-item fw-bold" href="errorpage.html">Error Page</a></li>
+                            <li><a class="dropdown-item fw-bold" href="faq.html">FAQ</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link fw-bold" href="contact.html">CONTACT</a></li>
+                    <li class="nav-item mt-2 w-100 d-flex d-lg-block justify-content-center">
+  <span class="responsive-search-icon" aria-label="Search" role="button" tabindex="0" id="openSearch">
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="6"></circle>
+      <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+    </svg>
+  </span>
+</li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+    <!-- ////////////////////login title /////////////////////// -->
+    <section>
+        <!-- Image Section -->
+        <div class="image-section">
+            <h1>Blog Single</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> » <span>Blog Single</span>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+<!-- ============== BLOG PAGE (MAIN + SIDEBAR) ============== -->
+<section class="py-5">
+  <div class="container-xxl">
+    <div class="row gx-xl-5">
+
+      <!-- ================= LEFT: ARTICLE ================= -->
+      <div class="col-lg-8 blog-left">
+        <!-- Feature image -->
+        <figure class="mb-4">
+          <img class="w-100 rounded-3 shadow-sm article-hero"
+               src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/banner5.jpg"
+               alt="Shopping girl hero">
+        </figure>
+
+        <!-- Meta row -->
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <img class="rounded-circle object-fit-cover" width="56" height="56"
+               src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/team2.jpg"
+               alt="Admin">
+          <div class="small fw-semibold text-secondary">
+            <i class="bi bi-person-circle me-1"></i> by Admin
+            <span class="mx-2">•</span>
+            <i class="bi bi-calendar-event me-1"></i> Aug 28, 2021
+            <span class="mx-2">•</span>
+            <i class="bi bi-chat-dots me-1"></i> 3 Comments
+          </div>
+        </div>
+
+        <!-- Title -->
+        <h1 class="display-6 fw-bold lh-tight mb-3 text-ink article-title">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae, amet fuga harum nulla
+          <br class="d-none d-xl-block"> 
+        </h1>
+
+        <!-- Intro paragraph -->
+        <p class="lead text-muted-2 mb-4">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae, amet fuga harum
+          nulla laborum aliquid maxime accusamus vitae quas minima nisi facere quidem omnis
+          perferendis voluptatum corrupti, voluptatem aperiam quod.
+        </p>
+
+        <!-- Para group -->
+        <p class="text-muted-2 fs-5">
+          Vestibulum laoreet erat nisi, sit amet ultrices. Vestibulum feugiat tortor vitae diam
+          euismod, ut et inter dum nisi fermentum. Repudiandae, amet fuga harum nulla laborum
+          aliquid maxime accusamus vitae quas .
+        </p>
+        <p class="text-muted-2 fs-5 mb-4">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae, amet fuga harum
+          nulla laborum aliquid maxime accusamus vitae quas minima nisi facere quidem omnis
+          perferendis voluptatum corrupti, voluptatem aperiam quod.
+        </p>
+<!-- Quote (unchanged) -->
+<blockquote class="callout-quote rounded-3 p-4 p-lg-4 mb-5">
+  <p class="m-0 fw-semibold fst-italic fs-4">
+    Pellentesque sed sodales nunc. Vestibulum laoreet erat nisi, sit amet
+    <span class="text-nowrap">ultrices,</span> Vestibulum feugiat tortor vitae diam euismod.
+  </p>
+  <div class="mt-2 text-secondary">— Lynda Stone</div>
+</blockquote>
+
+<!-- NEW: sub-heading + small intro (matches first screenshot) -->
+<h2 class="post-subtitle">
+  Vestibulum feugiat tortor vitae diam euismod, ut et inter dum nisi fermentum.
+</h2>
+<p class="post-para">
+  Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae, amet fuga harum
+  nulla laborum aliquid maxime accusamus vitae quas minima nisi facere quidem omnis
+  perferendis voluptatum corrupti, voluptatem aperiam quod.
+</p>
+
+<!-- Two-column section (just make the right text small/grey) -->
+<div class="row g-4 align-items-start mb-4">
+  <div class="col-md-6">
+    <img class="w-100 rounded-3 shadow-sm"
+         src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/banner1.jpg"
+         alt="Inline image">
+  </div>
+  <div class="col-md-6">
+    <p class="post-para">
+      Vestibulum feugiat tortor vitae diam euismod, ut et inter dum nisi fermentum.
+      Pellentesque sed sodales nunc. Vestibulum laoreet erat nisi, sit amet ultrices.
+      Vestibulum feugiat tortor vitae diam euismod, ut et inter dum nisi fermentum.
+    </p>
+  </div>
+</div>
+
+<!-- The next paragraph under the image: make it small/grey too -->
+<p class="post-para">
+  Lorem ipsum dolor sit, amet consectetur adipisicing elit. Qui quia repudiandae ducimus
+  minus itaque magni laboriosam sapiente eos. At vitae dicta officia eveniet. Pellentesque
+  sed sodales nunc. Vestibulum laoreet erat nisi.
+</p>
+
+
+     <!-- ===== Share row (brand colors) ===== -->
+<div class="share-row border-top pt-4 mt-4 mb-4">
+  <span class="share-label">Share this post :</span>
+  <div class="share-icons">
+    <a class="share-icon fb" href="#" aria-label="Share on Facebook">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+    <a class="share-icon tw" href="#" aria-label="Share on Twitter">
+      <i class="fab fa-twitter"></i>
+    </a>
+    <a class="share-icon pin" href="#" aria-label="Share on Pinterest">
+      <i class="fab fa-pinterest-p"></i>
+    </a>
+  </div>
+</div>
+
+<!-- ===== Static slider: Prev / Next ===== -->
+<div class="post-pager rounded-3 shadow-soft mb-5">
+  <a class="post-link post-prev" href="#">
+    <div class="post-meta">
+      <i class="bi bi-arrow-left-short"></i>
+      <span>Prev Post</span>
+    </div>
+    <div class="post-title-mini">Lorem ipsum dolor sit</div>
+  </a>
+
+  <a class="post-link post-next" href="#">
+    <div class="post-meta">
+      <span>Next Post</span>
+      <i class="bi bi-arrow-right-short"></i>
+    </div>
+    <div class="post-title-mini">Lorem ipsum dolor sit</div>
+  </a>
+</div>
+
+
+<h3 class="fw-extrabold text-ink mb-3">Comments</h3>
+
+<!-- Comment 1 -->
+<div class="comment card border-0 shadow-xs mb-4">
+  <div class="card-body p-4">
+    <div class="d-flex gap-3">
+      <img class="rounded-circle object-fit-cover" width="64" height="64"
+           src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/team1.jpg" alt="">
+      <div class="flex-grow-1">
+        <strong class="text-ink d-block mb-1">Bradley</strong>
+
+        <!-- date + reply on same line -->
+        <div class="meta-line small">
+          <span class="text-secondary">22 Aug 2021</span>
+          <span class="sep">/</span>
+          <a class="reply-link" href="#">Reply</a>
+        </div>
+
+        <p class="mb-0 text-muted-2 mt-2">
+          Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque
+          ante sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus
+          viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Comment 2 (with nested reply from Dennis Jack) -->
+<div class="comment card border-0 shadow-xs mb-4">
+  <div class="card-body p-4">
+    <div class="d-flex gap-3">
+      <img class="rounded-circle object-fit-cover" width="64" height="64"
+           src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/team2.jpg" alt="">
+      <div class="flex-grow-1">
+        <strong class="text-ink d-block mb-1">Harold</strong>
+
+        <!-- date + reply on same line -->
+        <div class="meta-line small">
+          <span class="text-secondary">23 Aug 2021</span>
+          <span class="sep">/</span>
+          <a class="reply-link" href="#">Reply</a>
+        </div>
+
+        <p class="mb-0 text-muted-2 mt-2">
+          Cras sit amet nibh libero, in gravida nulla. Nulla vel metus ante
+          sollicitudin. Cras purus odio, vestibulum in at, tempus turpis. Fusce nunc
+          ac nisi.
+        </p>
+
+        <!-- Dennis Jack nested reply -->
+        <div class="child d-flex gap-3 mt-3 pt-3">
+          <img class="rounded-circle object-fit-cover" width="48" height="48"
+               src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/team3.jpg" alt="">
+          <div class="flex-grow-1">
+            <strong class="text-ink d-block mb-1">Dennis Jack</strong>
+            <div class="meta-line small">
+              <span class="text-secondary">3 Aug 2021</span>
+              <span class="sep">/</span>
+              <a class="reply-link" href="#">Reply</a>
+            </div>
+            <p class="mb-0 text-muted-2 mt-2">
+              Cras sit amet nibh libero, in gravida nulla. Nulla vel ante. Cras purus
+              odio, in vulputate at.
+            </p>
+          </div>
+        </div>
+        <!-- /Dennis Jack -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Comment 3 -->
+<div class="comment card border-0 shadow-xs mb-5">
+  <div class="card-body p-4">
+    <div class="d-flex gap-3">
+      <img class="rounded-circle object-fit-cover" width="64" height="64"
+           src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/team4.jpg" alt="">
+      <div class="flex-grow-1">
+        <strong class="text-ink d-block mb-1">Anthony</strong>
+
+        <!-- date + reply on same line -->
+        <div class="meta-line small">
+          <span class="text-secondary">28 Aug 2021</span>
+          <span class="sep">/</span>
+          <a class="reply-link" href="#">Reply</a>
+        </div>
+
+        <p class="mb-0 text-muted-2 mt-2">
+          Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque
+          sollicitudin. Cras purus odio, vestibulum in vulputate at, tempus viverra
+          turpis.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+        <!-- Reply form -->
+        <h3 class="fw-extrabold text-ink mb-3">Leave a reply</h3>
+        <form class="mb-2">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <input type="text" class="form-control form-control-lg soft-input" placeholder="Your Name*">
+            </div>
+            <div class="col-md-6">
+              <input type="email" class="form-control form-control-lg soft-input" placeholder="Email*">
+            </div>
+            <div class="col-12">
+              <textarea rows="6" class="form-control form-control-lg soft-input" placeholder="Your Message"></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-brand px-4 py-2 fw-bold">
+                Post Comment <i class="bi bi-arrow-right-short ms-1"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <!-- /LEFT -->
+
+      <!-- ================ RIGHT: SIDEBAR (exact look) ================ -->
+
+        <!-- ==================== SIDEBAR (RIGHT) ==================== -->
+        <aside class="col-lg-4 sidebar-col">
+
+
+<!-- Categories -->
+<div class="card widget rounded-xl shadow-soft mb-4 widget-categories">
+  <div class="card-body p-4">
+    <h5 class="widget-title mb-3">Categories</h5>
+
+  <ul class="cat-list m-0 p-0">
+  <li class="cat-row">
+    <span class="cat-label"><span class="cat-bullet">&raquo;</span><span>Business</span></span>
+    <span class="cat-count">4</span>
+  </li>
+  <li class="cat-row">
+    <span class="cat-label"><span class="cat-bullet">&raquo;</span><span>Marketing</span></span>
+    <span class="cat-count">8</span>
+  </li>
+  <li class="cat-row">
+    <span class="cat-label"><span class="cat-bullet">&raquo;</span><span>Fashion</span></span>
+    <span class="cat-count">8</span>
+  </li>
+  <li class="cat-row">
+    <span class="cat-label"><span class="cat-bullet">&raquo;</span><span>Clothing</span></span>
+    <span class="cat-count">3</span>
+  </li>
+</ul>
+
+  </div>
+</div>
+
+          <!-- Recent Posts -->
+          <div class="card widget rounded-xl shadow-soft mb-4">
+            <div class="card-body p-4">
+              <h5 class=" mb-3">Recent Posts</h5>
+
+              <div class="recent-item mb-3">
+                <img src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/d1.jpg"
+                  alt="">
+                <div>
+                  <a href="#" class="d-block fw-bold">Lorem ipsum viverra feugiat. Pellen tesque libero ut justo.</a>
+                  <small class="text-muted-2">Aug 11, 2021</small>
+                </div>
+              </div>
+
+              <div class="recent-item mb-3">
+                <img src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/d2.jpg"
+                  alt="">
+                <div>
+                  <a href="#" class="d-block fw-bold">Lorem ipsum viverra feugiat. Pellen tesque libero ut justo.</a>
+                  <small class="text-muted-2">Aug 23, 2021</small>
+                </div>
+              </div>
+
+              <div class="recent-item">
+                <img src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/d4.jpg"
+                  alt="">
+                <div>
+                  <a href="#" class="d-block fw-bold">Lorem ipsum viverra feugiat. Pellen tesque libero ut justo.</a>
+                  <small class="text-muted-2">Aug 26, 2021</small>
+                </div>
+              </div>
+
+              <div class="recent-item mb-3">
+                <img src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/d9.jpg"
+                  alt="">
+                <div>
+                  <a href="#" class="d-block fw-bold">Lorem ipsum viverra feugiat. Pellen tesque libero ut justo.</a>
+                  <small class="text-muted-2">Aug 23, 2021</small>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Gallery -->
+          <div class="card widget rounded-xl shadow-soft mb-4">
+            <div class="card-body p-4">
+              <h5 class=" mb-3">Gallery</h5>
+              <div class="row g-2 gallery-grid">
+                <div class="col-4"><img
+                    src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/d3.jpg"
+                    alt=""></div>
+                <div class="col-4"><img
+                    src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/d4.jpg"
+                    alt=""></div>
+                <div class="col-4"><img
+                    src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/d5.jpg"
+                    alt=""></div>
+                <div class="col-4"><img
+                    src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/d6.jpg"
+                    alt=""></div>
+                <div class="col-4"><img
+                    src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/d7.jpg"
+                    alt=""></div>
+                <div class="col-4"><img
+                    src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/d8.jpg"
+                    alt=""></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div class="card widget rounded-xl shadow-soft mb-4">
+            <div class="card-body p-4">
+              <h5 class=" mb-3">Tags</h5>
+              <div class="d-flex flex-wrap gap-2 abc">
+                <a href="#" class="tag-chip">Sale</a>
+                <a href="#" class="tag-chip">Fashion</a>
+                <a href="#" class="tag-chip">Quality</a>
+                <a href="#" class="tag-chip">Discount</a>
+                <a href="#" class="tag-chip">Brands</a>
+                <a href="#" class="tag-chip">Price</a>
+                <a href="#" class="tag-chip">Quality</a>
+                <a href="#" class="tag-chip">Marketing</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Advertisement -->
+          <div class="card widget rounded-xl shadow-soft mb-4 widget-ad">
+            <div class="card-body p-4">
+              <h5 class=" mb-3">Advertisement</h5>
+              <div class="ad-box">
+                <img src="https://p.w3layouts.com/demos_new/template_demo/07-12-2021/shoppykart-liberty-demo_Free/1589417704/web/assets/images/shop-3.jpg"
+                  alt="Ad">
+              </div>
+            </div>
+          </div>
+
+        </aside>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+  <!-- Back to top -->
+    <button id="toTop" class="btn btn-danger shadow rounded-3 to-top-btn" aria-label="Back to top">
+        <i class="bi bi-chevron-up"></i>
+    </button>
+
+
+    <!--/////////////////// Footer Section /////////////////////-->
+
+    <footer class="footer">
+        <div class="container">
+            <!-- Offer -->
+            <div class="start">
+                <h2 class="fw-bold ">Special Offer All Branded Sandals Are<br>Flat 50% Discount</h2>
+            </div>
+
+            <!-- Footer Content -->
+            <div class="row">
+                <!-- Useful Links -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>USeful Links</h5>
+                    <a href="#">Home</a>
+                    <a href="#">About</a>
+                    <a href="#">Blogs</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Support</a>
+                    <a href="#">News & Media</a>
+                    <a href="#">Careers</a>
+                </div>
+
+                <!-- Information -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Information</h5>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Delivery Terms</a>
+                    <a href="#">Order Tracking</a>
+                    <a href="#">Returns Policy</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">The Shop</a>
+                </div>
+
+                <!-- Address -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Address</h5>
+                    <p class="address">London, UK<br>
+                        998 13h Street, Office 436<br>
+                        Harlo 61466<br>
+                        +(21) 255 999 8888<br>
+                        ShoppyKart@mail.com
+                    </p>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Payment Method</h5>
+                    <div class="payment-icons d-flex flex-wrap">
+                        <img src="https://img.icons8.com/color/48/visa.png" alt="Visa">
+                        <img src="https://img.icons8.com/color/48/discover.png" alt="Discover">
+                        <img src="https://img.icons8.com/ios-filled/50/000000/paypal.png" alt="Paypal">
+                        <img src="https://img.icons8.com/color/48/mastercard-logo.png" alt="MasterCard">
+                        <img src="https://img.icons8.com/color/48/stripe.png" alt="Stripe">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/americanexpress.svg"
+                            alt="Amex">
+                        <img src="https://img.icons8.com/color/48/jcb.png" alt="JCB">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Line with Social Icons -->
+            <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <div class="text-center text-md-start mb-2 mb-md-0 last">
+                    © 2021 ShoppyKart. All rights reserved | Designed by <a href="https://w3layouts.com"
+                        class="text-white fw-bold d-md-inline">W3layouts</a>
+                </div>
+                <div class="social-icons text-center text-md-end mt-2 mt-md-0">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+<!-- ////////search overlay//////////////// -->
+ 
+<div id="searchOverlay" class="search-overlay">
+  <span class="close-btn" id="closeSearch">&times;</span>
+  <div class="search-overlay-content">
+    <h2 class="fw-bold mb-3">Search Here</h2>
+    <form action="search.html" method="get" class="d-flex">
+      <input type="text" class="form-control me-2" placeholder="Enter keyword here" name="q" required>
+      <button type="submit" class="btn ">
+        <i class="bi bi-search"></i>
+      </button>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+
+        // /////////////////// HEADER /////////////////////
+
+        document.addEventListener("DOMContentLoaded", function () {
+            let currentPage = window.location.pathname.split("/").pop();
+
+            // Highlight nav and dropdown items
+            document.querySelectorAll(".nav-link, .dropdown-item").forEach(link => {
+                let href = link.getAttribute("href");
+
+                if (href && href !== "#" && href === currentPage) {
+                    link.classList.add("active");
+
+                    // If it's a dropdown item, make parent active too
+                    let dropdownParent = link.closest(".dropdown");
+                    if (dropdownParent) {
+                        dropdownParent.querySelector(".nav-link.dropdown-toggle").classList.add("active");
+                    }
+                }
+            });
+
+            // Highlight Login/Cart buttons
+            if (currentPage === "login.html") {
+                document.getElementById("loginBtn").classList.add("active");
+            }
+            if (currentPage === "cart.html") {
+                document.getElementById("cartBtn").classList.add("active");
+            }
+        });
+
+
+       // /////////////// SHOW / HIDE OPTIONS ///////////////////
+
+        // Show/Hide Back-to-top + Search icon color change
+  const toTop = document.getElementById('toTop');
+  const searchIcon = document.querySelector('.responsive-search-icon');
+
+  const toggleTopBtn = () => {
+    if (window.scrollY > 300) {
+      toTop.style.display = 'flex';
+      searchIcon.classList.add('active-search'); // search icon turns red
+    } else {
+      toTop.style.display = 'none';
+      searchIcon.classList.remove('active-search');
+    }
+  };
+
+  toggleTopBtn();
+  window.addEventListener('scroll', toggleTopBtn);
+
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+// ///////////////search overlay/////////////////
+const openSearch = document.getElementById("openSearch");
+const closeSearch = document.getElementById("closeSearch");
+const searchOverlay = document.getElementById("searchOverlay");
+
+openSearch?.addEventListener("click", () => {
+  searchOverlay.classList.add("is-open");
+});
+
+closeSearch?.addEventListener("click", () => {
+  searchOverlay.classList.remove("is-open");
+});
+
+// Close on ESC
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") searchOverlay.classList.remove("is-open");
+});
+// //////////////Dark Mode///////////////
+document.addEventListener('DOMContentLoaded', function () {
+  const btn = document.getElementById('darkToggleBtn');
+  const icon = document.getElementById('darkIcon');
+
+  if (!btn || !icon) return; // safety
+
+  // Helper to set icon based on isDark boolean
+  function setIcon(isDark) {
+    // keep the 'bi' base class and any other classes (e.g. fw-bold)
+    icon.classList.remove('bi-moon', 'bi-sun-fill');
+    icon.classList.add(isDark ? 'bi-sun-fill' : 'bi-moon');
+
+    // optional: update aria-label for accessibility
+    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  // Initialize from localStorage (if present)
+  const stored = localStorage.getItem('site-theme'); // 'dark' or 'light'
+  const isDarkInit = stored === 'dark';
+  if (isDarkInit) {
+    document.body.classList.add('dark-mode');
+  } else {
+    document.body.classList.remove('dark-mode');
+  }
+  setIcon(isDarkInit);
+
+  // Click handler on the button
+  btn.addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark-mode');
+    setIcon(isDark);
+    localStorage.setItem('site-theme', isDark ? 'dark' : 'light');
+  });
+});
+
+
+
+    </script>
+
+
+
+</body>
+
+</html>
